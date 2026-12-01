@@ -76,9 +76,12 @@ export async function callLibrary(operation, args) {
       throw unavailable()
     }
 
-    // SOAP Fault -> REST error with a suitable HTTP status
+    // SOAP Fault -> REST error with a suitable HTTP status.
+    // Client faults carry a LibraryFault errorCode; anything else is a server-side fault (502).
     const errorCode = fault.detail?.LibraryFault?.errorCode
-    const error = new AppError(FAULT_STATUS[errorCode] || 400, fault.faultstring)
+    const error = errorCode
+      ? new AppError(FAULT_STATUS[errorCode] || 400, fault.faultstring)
+      : new AppError(502, 'The Library service reported an internal error. Please try again later.')
     error.soap = debugInfo(operation, client, client.lastRequest, err.body, startedAt, true)
     throw error
   }
