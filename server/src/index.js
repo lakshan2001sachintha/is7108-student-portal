@@ -1,10 +1,17 @@
 import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
+import { seed } from './data/store.js'
+import { notFound, errorHandler } from './middleware/errorHandler.js'
+import { sendSuccess } from './utils/response.js'
+import authRoutes from './routes/auth.routes.js'
 
 const app = express()
 const PORT = process.env.PORT || 3000
 const SOAP_BASE_URL = process.env.SOAP_BASE_URL || 'http://localhost:8000'
+
+// Create storage files from the sample data on first run
+seed()
 
 app.use(cors())
 app.use(express.json())
@@ -18,15 +25,16 @@ app.get('/api/health', async (req, res) => {
   } catch {
     library = 'down'
   }
-
-  res.json({
-    success: true,
-    data: {
-      services: { portal: 'up', library },
-      timestamp: new Date().toISOString(),
-    },
+  sendSuccess(res, {
+    services: { portal: 'up', library },
+    timestamp: new Date().toISOString(),
   })
 })
+
+app.use('/api/auth', authRoutes)
+
+app.use('/api', notFound)
+app.use(errorHandler)
 
 app.listen(PORT, () => {
   console.log(`Portal REST API running on http://localhost:${PORT}`)

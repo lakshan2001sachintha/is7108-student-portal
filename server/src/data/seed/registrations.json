@@ -1,0 +1,9 @@
+[
+  { "id": 1, "studentId": 1, "courseId": 1, "registeredAt": "2026-11-02T08:15:00.000Z" },
+  { "id": 2, "studentId": 1, "courseId": 2, "registeredAt": "2026-11-02T08:20:00.000Z" },
+  { "id": 3, "studentId": 2, "courseId": 1, "registeredAt": "2026-11-03T09:00:00.000Z" },
+  { "id": 4, "studentId": 2, "courseId": 4, "registeredAt": "2026-11-03T09:05:00.000Z" },
+  { "id": 5, "studentId": 3, "courseId": 4, "registeredAt": "2026-11-04T10:30:00.000Z" },
+  { "id": 6, "studentId": 3, "courseId": 5, "registeredAt": "2026-11-04T10:35:00.000Z" },
+  { "id": 7, "studentId": 4, "courseId": 8, "registeredAt": "2026-11-05T11:00:00.000Z" }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "title": "Course Registration Deadline Extended",
+    "message": "The deadline for Semester 1 course registration has been extended to 10th December 2026. Students who have not registered yet should complete their registration through the portal.",
+    "category": "Academic",
+    "priority": "High",
+    "author": "Portal Administrator",
+    "createdAt": "2026-11-28T09:00:00.000Z",
+    "updatedAt": "2026-11-28T09:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "Mid-Semester Examination Timetable Released",
+    "message": "The mid-semester examination timetable for all faculties is now available. Examinations will begin on 15th December 2026. Please bring your student ID card to every examination.",
+    "category": "Exams",
+    "priority": "High",
+    "author": "Portal Administrator",
+    "createdAt": "2026-11-25T10:30:00.000Z",
+    "updatedAt": "2026-11-25T10:30:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "Library Opening Hours Extended",
+    "message": "During the examination period the main library will remain open from 7.00 a.m. to 10.00 p.m., including weekends. Book reservations can be made through the portal.",
+    "category": "Library",
+    "priority": "Normal",
+    "author": "Portal Administrator",
+    "createdAt": "2026-11-20T08:00:00.000Z",
+    "updatedAt": "2026-11-20T08:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "title": "Faculty of Computing Hackathon 2026",
+    "message": "Registrations are open for the annual inter-faculty hackathon to be held on 20th December 2026. Form teams of up to four members and register before 12th December.",
+    "category": "Events",
+    "priority": "Normal",
+    "author": "Portal Administrator",
+    "createdAt": "2026-11-18T12:00:00.000Z",
+    "updatedAt": "2026-11-18T12:00:00.000Z"
+  },
+  {
+    "id": 5,
+    "title": "General Convocation 2027",
+    "message": "The General Convocation will be held in February 2027. Eligible graduates should submit their applications through the Student Request service before 31st December 2026.",
+    "category": "General",
+    "priority": "Normal",
+    "author": "Portal Administrator",
+    "createdAt": "2026-11-10T07:45:00.000Z",
+    "updatedAt": "2026-11-10T07:45:00.000Z"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "code": "IS 7108",
+    "title": "Web Service Technology",
+    "description": "RESTful and SOAP-based web services, WSDL, XML and JSON data exchange, and service-oriented architecture.",
+    "credits": 3,
+    "lecturer": "Dr. Chaminda Rathnayake",
+    "semester": "Year 3 - Semester 1",
+    "schedule": "Mon 09:00 - 11:00",
+    "capacity": 60
+  },
+  {
+    "id": 2,
+    "code": "IS 3102",
+    "title": "Database Management Systems",
+    "description": "Relational modelling, SQL, normalisation, transactions and an introduction to NoSQL databases.",
+    "credits": 3,
+    "lecturer": "Dr. Nadeesha Wijesekara",
+    "semester": "Year 3 - Semester 1",
+    "schedule": "Tue 13:00 - 15:00",
+    "capacity": 60
+  },
+  {
+    "id": 3,
+    "code": "IS 3205",
+    "title": "Software Engineering",
+    "description": "Software process models, requirements engineering, design patterns, testing and project management.",
+    "credits": 3,
+    "lecturer": "Prof. Ruwan Kumara",
+    "semester": "Year 3 - Semester 1",
+    "schedule": "Wed 10:00 - 12:00",
+    "capacity": 50
+  },
+  {
+    "id": 4,
+    "code": "IS 3110",
+    "title": "Human Computer Interaction",
+    "description": "User-centred design, usability evaluation, prototyping and accessibility for interactive systems.",
+    "credits": 2,
+    "lecturer": "Ms. Dilini Herath",
+    "semester": "Year 3 - Semester 1",
+    "schedule": "Thu 14:00 - 16:00",
+    "capacity": 2
+  },
+  {
+    "id": 5,
+    "code": "CS 2204",
+    "title": "Data Structures and Algorithms",
+    "description": "Lists, stacks, queues, trees, graphs, sorting and searching algorithms and complexity analysis.",
+    "credits": 3,
+    "lecturer": "Dr. Saman Gunawardena",
+    "semester": "Year 2 - Semester 1",
+    "schedule": "Mon 13:00 - 15:00",
+    "capacity": 80
+  },
+  {
+    "id": 6,
+    "code": "IS 3301",
+    "title": "Information Security",
+    "description": "Cryptography, network security, access control, security policies and ethical hacking fundamentals.",
+    "credits": 2,
+    "lecturer": "Mr. Pradeep Senanayake",
+    "semester": "Year 3 - Semester 2",
+    "schedule": "Fri 09:00 - 11:00",
+    "capacity": 45
+  },
+  {
+    "id": 7,
+    "code": "IS 4105",
+    "title": "Cloud Computing",
+    "description": "Cloud service models, virtualisation, containers, serverless computing and cloud deployment.",
+    "credits": 3,
+    "lecturer": "Dr. Chaminda Rathnayake",
+    "semester": "Year 4 - Semester 1",
+    "schedule": "Thu 09:00 - 11:00",
+    "capacity": 40
+  },
+  {
+    "id": 8,
+    "code": "MG 2101",
+    "title": "Principles of Management",
+    "description": "Planning, organising, leading and controlling in organisations with Sri Lankan case studies.",
+    "credits": 2,
+    "lecturer": "Ms. Anusha Dissanayake",
+    "semester": "Year 2 - Semester 2",
+    "schedule": "Fri 13:00 - 15:00",
+    "capacity": 100
+  }
+]
