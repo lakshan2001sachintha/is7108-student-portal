@@ -1,0 +1,281 @@
+import { useState } from 'react'
+import { Link } from 'react-router'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookMarked,
+  BookOpen,
+  CalendarClock,
+  FileText,
+  GraduationCap,
+  Hourglass,
+  Library,
+  Megaphone,
+  Sparkles,
+} from 'lucide-react'
+import { getStudentDashboard } from '../../api/dashboard'
+import { useFetch } from '../../hooks/useFetch'
+import { Card, CardHeader } from '../../components/ui/Card'
+import StatCard from '../../components/ui/StatCard'
+import { CategoryBadge, StatusBadge } from '../../components/ui/Badge'
+import { EmptyState, ErrorState, Skeleton } from '../../components/ui/States'
+import { formatDate, timeAgo } from '../../utils/format'
+
+const quickActions = [
+  { to: '/courses', label: 'Register for courses', icon: BookOpen, tone: 'bg-indigo-50 text-indigo-600' },
+  { to: '/library', label: 'Search the library', icon: Library, tone: 'bg-emerald-50 text-emerald-600' },
+  { to: '/requests', label: 'Request a document', icon: FileText, tone: 'bg-amber-50 text-amber-600' },
+  { to: '/announcements', label: 'Read announcements', icon: Megaphone, tone: 'bg-rose-50 text-rose-600' },
+]
+
+function greeting() {
+  const hour = new Date().getHours()
+  if (hour < 12) return 'Good morning'
+  if (hour < 17) return 'Good afternoon'
+  return 'Good evening'
+}
+
+function DashboardSkeleton() {
+  return (
+    <div className="space-y-6">
+      <Skeleton className="h-44 rounded-3xl" />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[1, 2, 3, 4].map((i) => (
+          <Skeleton key={i} className="h-28 rounded-2xl" />
+        ))}
+      </div>
+      <Skeleton className="h-72 rounded-2xl" />
+    </div>
+  )
+}
+
+export default function Dashboard() {
+  const { data, loading, error, reload } = useFetch(getStudentDashboard)
+  const [hello] = useState(greeting)
+
+  if (loading) return <DashboardSkeleton />
+  if (error) return <ErrorState message={error} onRetry={reload} />
+
+  const { student, stats, myCourses, recentRequests, announcements, reservations, libraryStatus } = data
+
+  return (
+    <div className="space-y-6">
+      {/* Welcome banner */}
+      <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-indigo-600 via-indigo-600 to-violet-600 p-6 text-white shadow-xl shadow-indigo-500/20 sm:p-8">
+        <div className="absolute -right-10 -top-16 size-64 rounded-full bg-white/10 blur-2xl" />
+        <div className="absolute -bottom-20 right-40 size-56 rounded-full bg-fuchsia-400/20 blur-2xl" />
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium ring-1 ring-white/20">
+              <Sparkles className="size-3.5" /> Semester 1 · 2026/2027
+            </p>
+            <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
+              {hello}, {student.name.split(' ')[0]}!
+            </h1>
+            <p className="mt-2 max-w-xl text-indigo-100">
+              {student.degree} · Year {student.year} · Faculty of {student.faculty}
+            </p>
+          </div>
+          <div className="flex gap-3">
+            <div className="rounded-2xl bg-white/10 px-5 py-3 ring-1 ring-white/15 backdrop-blur">
+              <p className="text-xs text-indigo-200">Registration No.</p>
+              <p className="mt-0.5 font-mono text-lg font-semibold">{student.regNo}</p>
+            </div>
+            <div className="rounded-2xl bg-white/10 px-5 py-3 ring-1 ring-white/15 backdrop-blur">
+              <p className="text-xs text-indigo-200">Status</p>
+              <p className="mt-0.5 text-lg font-semibold">{student.status}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard label="Registered courses" value={stats.courses} icon={BookOpen} tone="indigo" hint="This semester" />
+        <StatCard label="Total credits" value={stats.credits} icon={GraduationCap} tone="violet" hint="From registered courses" />
+        <StatCard
+          label="Pending requests"
+          value={stats.pendingRequests}
+          icon={Hourglass}
+          tone="amber"
+          hint={`${stats.totalRequests} requests in total`}
+        />
+        <StatCard
+          label="Book reservations"
+          value={stats.reservations ?? 'Offline'}
+          icon={BookMarked}
+          tone="emerald"
+          hint="From the Library SOAP service"
+        />
+      </div>
+
+      {/* Quick actions */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {quickActions.map(({ to, label, icon: Icon, tone }) => (
+          <Link
+            key={to}
+            to={to}
+            className="group flex items-center gap-3 rounded-2xl border border-slate-200/70 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
+          >
+            <div className={`grid size-10 shrink-0 place-items-center rounded-xl ${tone}`}>
+              <Icon className="size-5" />
+            </div>
+            <span className="flex-1 text-sm font-semibold text-slate-700">{label}</span>
+            <ArrowUpRight className="size-4 text-slate-300 transition group-hover:text-indigo-500" />
+          </Link>
+        ))}
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-3">
+        {/* Announcements */}
+        <Card className="lg:col-span-2">
+          <CardHeader
+            title="Latest announcements"
+            subtitle="News and notices from the university"
+            icon={Megaphone}
+            action={
+              <Link to="/announcements" className="text-sm font-semibold text-indigo-600 hover:text-indigo-500">
+                View all
+              </Link>
+            }
+          />
+          <ul className="divide-y divide-slate-100">
+            {announcements.map((a) => (
+              <li key={a.id} className="px-5 py-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <CategoryBadge category={a.category} />
+                  {a.priority === 'High' && (
+                    <span className="text-xs font-semibold text-rose-600">● Important</span>
+                  )}
+                  <span className="ml-auto text-xs text-slate-400">{timeAgo(a.createdAt)}</span>
+                </div>
+                <p className="mt-2 font-semibold text-slate-900">{a.title}</p>
+                <p className="mt-1 line-clamp-2 text-sm text-slate-500">{a.message}</p>
+              </li>
+            ))}
+          </ul>
+        </Card>
+
+        {/* My courses */}
+        <Card>
+          <CardHeader
+            title="My courses"
+            subtitle={`${stats.courses} courses · ${stats.credits} credits`}
+            icon={BookOpen}
+          />
+          {myCourses.length === 0 ? (
+            <EmptyState
+              icon={BookOpen}
+              title="No courses yet"
+              message="Register for your courses for this semester."
+              action={
+                <Link to="/courses" className="text-sm font-semibold text-indigo-600">
+                  Browse courses →
+                </Link>
+              }
+            />
+          ) : (
+            <ul className="space-y-2 p-3">
+              {myCourses.map((c) => (
+                <li key={c.id} className="flex items-center gap-3 rounded-xl p-2.5 transition hover:bg-slate-50">
+                  <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-indigo-50 text-[11px] font-bold text-indigo-700">
+                    {c.code.split(' ')[0]}
+                    <br />
+                    {c.code.split(' ')[1]}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-slate-900">{c.title}</p>
+                    <p className="flex items-center gap-1 text-xs text-slate-500">
+                      <CalendarClock className="size-3" /> {c.schedule}
+                    </p>
+                  </div>
+                  <span className="text-xs font-medium text-slate-400">{c.credits} cr</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* Requests */}
+        <Card>
+          <CardHeader
+            title="Recent requests"
+            subtitle="Letters, transcripts and certificates"
+            icon={FileText}
+            action={
+              <Link to="/requests" className="text-sm font-semibold text-indigo-600 hover:text-indigo-500">
+                New request
+              </Link>
+            }
+          />
+          {recentRequests.length === 0 ? (
+            <EmptyState icon={FileText} title="No requests" message="You have not made any requests yet." />
+          ) : (
+            <ul className="divide-y divide-slate-100">
+              {recentRequests.map((r) => (
+                <li key={r.id} className="flex items-center gap-4 px-5 py-3.5">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-slate-900">{r.type}</p>
+                    <p className="text-xs text-slate-500">
+                      <span className="font-mono">{r.refNo}</span> · {formatDate(r.createdAt)}
+                    </p>
+                  </div>
+                  <StatusBadge status={r.status} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+
+        {/* Library */}
+        <Card>
+          <CardHeader
+            title="Library reservations"
+            subtitle="Loaded from the Library SOAP web service"
+            icon={BookMarked}
+            action={
+              <Link to="/library" className="text-sm font-semibold text-indigo-600 hover:text-indigo-500">
+                Library
+              </Link>
+            }
+          />
+          {libraryStatus === 'down' ? (
+            <EmptyState
+              icon={Library}
+              title="Library service offline"
+              message="The Library SOAP service is not reachable right now."
+            />
+          ) : reservations.length === 0 ? (
+            <EmptyState
+              icon={BookMarked}
+              title="No active reservations"
+              message="Search the library catalogue and reserve a book."
+              action={
+                <Link to="/library" className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600">
+                  Search books <ArrowRight className="size-4" />
+                </Link>
+              }
+            />
+          ) : (
+            <ul className="divide-y divide-slate-100">
+              {reservations.map((r) => (
+                <li key={r.reservationId} className="flex items-center gap-4 px-5 py-3.5">
+                  <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
+                    <BookMarked className="size-4.5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-slate-900">{r.title}</p>
+                    <p className="text-xs text-slate-500">Collect by {formatDate(r.collectBy)}</p>
+                  </div>
+                  <span className="font-mono text-xs text-slate-400">{r.reservationId}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
+    </div>
+  )
+}
