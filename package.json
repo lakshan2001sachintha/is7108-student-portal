@@ -1,10 +1,13 @@
 {
   "name": "is7108-student-portal",
   "version": "1.0.0",
-  "description": "IS 7108 – Web Service Technology | Sabaragamuwa University of Sri Lanka",
+  "description": "University Student Service Portal – IS 7108 Web Service Technology (React + Node.js, REST + SOAP)",
   "scripts": {
     "install:all": "npm install && npm install --prefix client && npm install --prefix server && npm install --prefix soap-service",
-    "dev": "concurrently -n client,api,soap -c cyan,green,magenta \"npm run dev --prefix client\" \"npm run dev --prefix server\" \"npm run dev --prefix soap-service\""
+    "setup": "npm run install:all && node -e \"require('fs').existsSync('server/.env') || require('fs').copyFileSync('server/.env.example', 'server/.env')\"",
+    "dev": "concurrently -n client,api,soap -c cyan,green,magenta \"npm run dev --prefix client\" \"npm run dev --prefix server\" \"npm run dev --prefix soap-service\"",
+    "seed": "npm run seed --prefix server && npm run seed --prefix soap-service",
+    "build": "npm run build --prefix client"
   },
   "repository": {
     "type": "git",
