@@ -30,6 +30,7 @@ function parseStudentId(value) {
 // ---------------------------------------------------------------------------
 
 function SearchBooks(args) {
+  args = args || {} // an empty request element is parsed as null
   const keyword = String(args.keyword ?? '').trim().toLowerCase()
   const category = String(args.category ?? '').trim().toLowerCase()
 
@@ -52,6 +53,7 @@ function SearchBooks(args) {
 }
 
 function ReserveBook(args) {
+  args = args || {} // an empty request element is parsed as null
   const studentId = parseStudentId(args.studentId)
   const bookId = String(args.bookId ?? '').trim().toUpperCase()
   if (!bookId) soapFault('Client', 'INVALID_INPUT', 'bookId is required')
@@ -101,6 +103,7 @@ function ReserveBook(args) {
 }
 
 function GetReservations(args) {
+  args = args || {} // an empty request element is parsed as null
   const studentId = parseStudentId(args.studentId)
   const list = readData('reservations')
     .filter((r) => r.studentId === studentId)
@@ -110,6 +113,7 @@ function GetReservations(args) {
 }
 
 function CancelReservation(args) {
+  args = args || {} // an empty request element is parsed as null
   const studentId = parseStudentId(args.studentId)
   const reservationId = String(args.reservationId ?? '').trim().toUpperCase()
 

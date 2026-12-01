@@ -7,6 +7,12 @@ import { FullScreenLoader } from './components/ui/States'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import ComingSoon from './pages/ComingSoon'
+import Dashboard from './pages/student/Dashboard'
+import Profile from './pages/student/Profile'
+import Courses from './pages/student/Courses'
+import Library from './pages/student/Library'
+import Announcements from './pages/student/Announcements'
+import Requests from './pages/student/Requests'
 
 function HomeRedirect() {
   const { user, loading } = useAuth()
@@ -24,12 +30,12 @@ export default function App() {
         <Route element={<AppLayout />}>
           {/* Student */}
           <Route element={<ProtectedRoute roles={['student']} />}>
-            <Route path="/dashboard" element={<ComingSoon title="Dashboard" />} />
-            <Route path="/profile" element={<ComingSoon title="My Profile" />} />
-            <Route path="/courses" element={<ComingSoon title="Courses" />} />
-            <Route path="/library" element={<ComingSoon title="Library" />} />
-            <Route path="/announcements" element={<ComingSoon title="Announcements" />} />
-            <Route path="/requests" element={<ComingSoon title="Requests" />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/courses" element={<Courses />} />
+            <Route path="/library" element={<Library />} />
+            <Route path="/announcements" element={<Announcements />} />
+            <Route path="/requests" element={<Requests />} />
           </Route>
 
           {/* Admin */}
