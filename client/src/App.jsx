@@ -9,6 +9,7 @@ import NotFound from './pages/NotFound'
 import ComingSoon from './pages/ComingSoon'
 import Dashboard from './pages/student/Dashboard'
 import Profile from './pages/student/Profile'
+import Courses from './pages/student/Courses'
 
 function HomeRedirect() {
   const { user, loading } = useAuth()
@@ -28,7 +29,7 @@ export default function App() {
           <Route element={<ProtectedRoute roles={['student']} />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
-            <Route path="/courses" element={<ComingSoon title="Courses" />} />
+            <Route path="/courses" element={<Courses />} />
             <Route path="/library" element={<ComingSoon title="Library" />} />
             <Route path="/announcements" element={<ComingSoon title="Announcements" />} />
             <Route path="/requests" element={<ComingSoon title="Requests" />} />
