@@ -1,38 +1,51 @@
-import { useEffect, useState } from 'react'
-import axios from 'axios'
+import { Navigate, Route, Routes } from 'react-router'
+import { useAuth } from './context/AuthContext'
+import { homePathFor } from './utils/routes'
+import ProtectedRoute from './components/ProtectedRoute'
+import AppLayout from './components/layout/AppLayout'
+import { FullScreenLoader } from './components/ui/States'
+import Login from './pages/Login'
+import NotFound from './pages/NotFound'
+import ComingSoon from './pages/ComingSoon'
 
-function App() {
-  const [health, setHealth] = useState(null)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    axios
-      .get('/api/health')
-      .then((res) => setHealth(res.data.data))
-      .catch(() => setError('Cannot reach the REST API on port 3000'))
-  }, [])
-
-  return (
-    <main className="min-h-screen bg-slate-100 flex items-center justify-center p-6">
-      <div className="bg-white rounded-2xl shadow p-8 max-w-lg w-full">
-        <h1 className="text-2xl font-bold text-indigo-700">University Student Service Portal</h1>
-        <p className="text-slate-500 mt-1">IS 7108 – Web Service Technology</p>
-
-        <div className="mt-6 space-y-2 text-sm">
-          <p className="font-semibold text-slate-700">Service status</p>
-          {error && <p className="text-red-600">{error}</p>}
-          {!health && !error && <p className="text-slate-500">Checking...</p>}
-          {health &&
-            Object.entries(health.services).map(([name, status]) => (
-              <div key={name} className="flex justify-between border rounded-lg px-3 py-2">
-                <span className="capitalize">{name}</span>
-                <span className={status === 'up' ? 'text-green-600' : 'text-red-600'}>{status}</span>
-              </div>
-            ))}
-        </div>
-      </div>
-    </main>
-  )
+function HomeRedirect() {
+  const { user, loading } = useAuth()
+  if (loading) return <FullScreenLoader />
+  return <Navigate to={user ? homePathFor(user) : '/login'} replace />
 }
 
-export default App
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/" element={<HomeRedirect />} />
+
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          {/* Student */}
+          <Route element={<ProtectedRoute roles={['student']} />}>
+            <Route path="/dashboard" element={<ComingSoon title="Dashboard" />} />
+            <Route path="/profile" element={<ComingSoon title="My Profile" />} />
+            <Route path="/courses" element={<ComingSoon title="Courses" />} />
+            <Route path="/library" element={<ComingSoon title="Library" />} />
+            <Route path="/announcements" element={<ComingSoon title="Announcements" />} />
+            <Route path="/requests" element={<ComingSoon title="Requests" />} />
+          </Route>
+
+          {/* Admin */}
+          <Route element={<ProtectedRoute roles={['admin']} />}>
+            <Route path="/admin" element={<ComingSoon title="Admin Dashboard" />} />
+            <Route path="/admin/students" element={<ComingSoon title="Manage Students" />} />
+            <Route path="/admin/courses" element={<ComingSoon title="Manage Courses" />} />
+            <Route path="/admin/announcements" element={<ComingSoon title="Manage Announcements" />} />
+            <Route path="/admin/requests" element={<ComingSoon title="Manage Requests" />} />
+          </Route>
+
+          {/* Both */}
+          <Route path="/services" element={<ComingSoon title="Service Registry" />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Route>
+    </Routes>
+  )
+}
