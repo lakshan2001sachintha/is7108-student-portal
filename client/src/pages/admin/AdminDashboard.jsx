@@ -89,6 +89,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-6">
+      <title>Admin Dashboard · Student Service Portal</title>
       {/* Banner */}
       <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-slate-900 via-slate-800 to-indigo-900 p-6 text-white shadow-xl sm:p-8">
         <div className="absolute -right-16 -top-20 size-72 rounded-full bg-indigo-500/30 blur-3xl" />
@@ -143,7 +144,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Charts */}
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card>
           <CardHeader title="Requests by status" subtitle="All document requests" icon={PieChart} />
           <div className="p-5">
@@ -171,9 +172,9 @@ export default function AdminDashboard() {
         </Card>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Recent requests */}
-        <Card className="lg:col-span-2">
+        <Card className="min-w-0 lg:col-span-2">
           <CardHeader
             title="Recent requests"
             subtitle="Latest document requests from students"

@@ -105,7 +105,7 @@ export default function Profile() {
     <>
       <PageHeader title="My Profile" description="Your student record from the Student Management service." />
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card className="overflow-hidden">
             <div className="h-28 bg-linear-to-r from-indigo-500 via-violet-500 to-fuchsia-500" />

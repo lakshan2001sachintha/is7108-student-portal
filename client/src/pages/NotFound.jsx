@@ -7,6 +7,7 @@ export default function NotFound() {
   const { user } = useAuth()
   return (
     <div className="grid min-h-[70vh] place-items-center px-6 text-center">
+      <title>Page not found · Student Service Portal</title>
       <div>
         <p className="bg-linear-to-r from-indigo-600 to-violet-600 bg-clip-text text-8xl font-black text-transparent">
           404

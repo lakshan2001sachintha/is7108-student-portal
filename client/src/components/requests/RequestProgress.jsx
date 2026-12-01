@@ -25,7 +25,7 @@ export default function RequestProgress({ status }) {
               >
                 {isRejectedStep ? <X className="size-3.5" /> : done ? <Check className="size-3.5" /> : i + 1}
               </span>
-              <span className={`text-xs font-medium ${done ? 'text-slate-700' : 'text-slate-400'}`}>{label}</span>
+              <span className={`hidden text-xs font-medium sm:inline ${done ? 'text-slate-700' : 'text-slate-400'}`}>{label}</span>
             </div>
             {i < steps.length - 1 && (
               <span className={`mx-2 h-0.5 flex-1 rounded ${i + 1 < reached && !rejected ? 'bg-indigo-600' : 'bg-slate-200'}`} />

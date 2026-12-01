@@ -113,7 +113,7 @@ export default function ManageAnnouncements() {
     <>
       <PageHeader title="Announcements" description="Publish notices that every student sees on their dashboard." />
 
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <Card className={`lg:sticky lg:top-24 ${editing ? 'ring-2 ring-indigo-200' : ''}`}>
             <CardHeader

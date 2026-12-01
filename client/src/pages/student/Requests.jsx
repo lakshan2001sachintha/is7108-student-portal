@@ -172,7 +172,7 @@ export default function Requests() {
     <>
       <PageHeader title="Student Requests" description="Request official documents and track their progress." />
 
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <RequestForm onCreated={(request) => setData((list) => [request, ...(list || [])])} />
         </div>
