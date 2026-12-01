@@ -90,6 +90,8 @@ flowchart LR
 
 ## Getting Started
 
+> 📘 See **[QUICK_START.md](QUICK_START.md)** for all login accounts, demo scenarios and troubleshooting.
+
 Requirements: **Node.js 20+** and npm.
 
 ```bash
