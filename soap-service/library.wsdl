@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  University Library SOAP Web Service – WSDL 1.1 (document/literal, SOAP 1.1)
+
+  types     : XML Schema for every message element
+  message   : input / output / fault messages
+  portType  : the operations (abstract interface)
+  binding   : how the operations are sent (SOAP over HTTP, document/literal)
+  service   : where the service lives (endpoint address)
+-->
+<definitions name="LibraryService"
+             targetNamespace="http://sab.ac.lk/library"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://sab.ac.lk/library"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <!-- ============================== TYPES ============================== -->
+  <types>
+    <xsd:schema targetNamespace="http://sab.ac.lk/library" elementFormDefault="qualified">
+
+      <xsd:complexType name="Book">
+        <xsd:sequence>
+          <xsd:element name="bookId" type="xsd:string"/>
+          <xsd:element name="title" type="xsd:string"/>
+          <xsd:element name="author" type="xsd:string"/>
+          <xsd:element name="isbn" type="xsd:string"/>
+          <xsd:element name="category" type="xsd:string"/>
+          <xsd:element name="publisher" type="xsd:string"/>
+          <xsd:element name="year" type="xsd:int"/>
+          <xsd:element name="shelf" type="xsd:string"/>
+          <xsd:element name="totalCopies" type="xsd:int"/>
+          <xsd:element name="availableCopies" type="xsd:int"/>
+          <xsd:element name="available" type="xsd:boolean"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="BookList">
+        <xsd:sequence>
+          <xsd:element name="book" type="tns:Book" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="Reservation">
+        <xsd:sequence>
+          <xsd:element name="reservationId" type="xsd:string"/>
+          <xsd:element name="studentId" type="xsd:int"/>
+          <xsd:element name="bookId" type="xsd:string"/>
+          <xsd:element name="title" type="xsd:string"/>
+          <xsd:element name="author" type="xsd:string"/>
+          <xsd:element name="reservedAt" type="xsd:dateTime"/>
+          <xsd:element name="collectBy" type="xsd:date"/>
+          <xsd:element name="status" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="ReservationList">
+        <xsd:sequence>
+          <xsd:element name="reservation" type="tns:Reservation" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- SearchBooks -->
+      <xsd:element name="SearchBooksRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="keyword" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="category" type="xsd:string" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="SearchBooksResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="totalResults" type="xsd:int"/>
+            <xsd:element name="books" type="tns:BookList"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- ReserveBook -->
+      <xsd:element name="ReserveBookRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="studentId" type="xsd:int"/>
+            <xsd:element name="bookId" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="ReserveBookResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="message" type="xsd:string"/>
+            <xsd:element name="reservation" type="tns:Reservation"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- GetReservations -->
+      <xsd:element name="GetReservationsRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="studentId" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetReservationsResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="totalResults" type="xsd:int"/>
+            <xsd:element name="reservations" type="tns:ReservationList"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- CancelReservation -->
+      <xsd:element name="CancelReservationRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="studentId" type="xsd:int"/>
+            <xsd:element name="reservationId" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CancelReservationResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="message" type="xsd:string"/>
+            <xsd:element name="reservation" type="tns:Reservation"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <!-- Fault detail -->
+      <xsd:element name="LibraryFault">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="errorCode" type="xsd:string"/>
+            <xsd:element name="message" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+    </xsd:schema>
+  </types>
+
+  <!-- ============================= MESSAGES ============================= -->
+  <message name="SearchBooksInput">
+    <part name="parameters" element="tns:SearchBooksRequest"/>
+  </message>
+  <message name="SearchBooksOutput">
+    <part name="parameters" element="tns:SearchBooksResponse"/>
+  </message>
+
+  <message name="ReserveBookInput">
+    <part name="parameters" element="tns:ReserveBookRequest"/>
+  </message>
+  <message name="ReserveBookOutput">
+    <part name="parameters" element="tns:ReserveBookResponse"/>
+  </message>
+
+  <message name="GetReservationsInput">
+    <part name="parameters" element="tns:GetReservationsRequest"/>
+  </message>
+  <message name="GetReservationsOutput">
+    <part name="parameters" element="tns:GetReservationsResponse"/>
+  </message>
+
+  <message name="CancelReservationInput">
+    <part name="parameters" element="tns:CancelReservationRequest"/>
+  </message>
+  <message name="CancelReservationOutput">
+    <part name="parameters" element="tns:CancelReservationResponse"/>
+  </message>
+
+  <message name="LibraryFaultMessage">
+    <part name="fault" element="tns:LibraryFault"/>
+  </message>
+
+  <!-- ============================= PORT TYPE ============================ -->
+  <portType name="LibraryPortType">
+    <operation name="SearchBooks">
+      <documentation>Search the library catalogue by keyword (title, author, ISBN) and/or category.</documentation>
+      <input message="tns:SearchBooksInput"/>
+      <output message="tns:SearchBooksOutput"/>
+      <fault name="LibraryFault" message="tns:LibraryFaultMessage"/>
+    </operation>
+    <operation name="ReserveBook">
+      <documentation>Reserve an available copy of a book for a student.</documentation>
+      <input message="tns:ReserveBookInput"/>
+      <output message="tns:ReserveBookOutput"/>
+      <fault name="LibraryFault" message="tns:LibraryFaultMessage"/>
+    </operation>
+    <operation name="GetReservations">
+      <documentation>Get all reservations of a student.</documentation>
+      <input message="tns:GetReservationsInput"/>
+      <output message="tns:GetReservationsOutput"/>
+      <fault name="LibraryFault" message="tns:LibraryFaultMessage"/>
+    </operation>
+    <operation name="CancelReservation">
+      <documentation>Cancel an active reservation.</documentation>
+      <input message="tns:CancelReservationInput"/>
+      <output message="tns:CancelReservationOutput"/>
+      <fault name="LibraryFault" message="tns:LibraryFaultMessage"/>
+    </operation>
+  </portType>
+
+  <!-- ============================== BINDING ============================= -->
+  <binding name="LibraryBinding" type="tns:LibraryPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+    <operation name="SearchBooks">
+      <soap:operation soapAction="http://sab.ac.lk/library/SearchBooks"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="LibraryFault"><soap:fault name="LibraryFault" use="literal"/></fault>
+    </operation>
+    <operation name="ReserveBook">
+      <soap:operation soapAction="http://sab.ac.lk/library/ReserveBook"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="LibraryFault"><soap:fault name="LibraryFault" use="literal"/></fault>
+    </operation>
+    <operation name="GetReservations">
+      <soap:operation soapAction="http://sab.ac.lk/library/GetReservations"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="LibraryFault"><soap:fault name="LibraryFault" use="literal"/></fault>
+    </operation>
+    <operation name="CancelReservation">
+      <soap:operation soapAction="http://sab.ac.lk/library/CancelReservation"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="LibraryFault"><soap:fault name="LibraryFault" use="literal"/></fault>
+    </operation>
+  </binding>
+
+  <!-- ============================== SERVICE ============================= -->
+  <service name="LibraryService">
+    <documentation>Sabaragamuwa University Library – book search and reservation service</documentation>
+    <port name="LibraryPort" binding="tns:LibraryBinding">
+      <soap:address location="http://localhost:8000/soap/library"/>
+    </port>
+  </service>
+
+</definitions>

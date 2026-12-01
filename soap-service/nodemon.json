@@ -1,0 +1,4 @@
+{
+  "watch": ["index.js", "libraryService.js", "store.js", "library.wsdl"],
+  "ext": "js,wsdl"
+}

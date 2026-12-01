@@ -41,6 +41,10 @@ app.use('/api/services', serviceRoutes)
 app.use('/api', notFound)
 app.use(errorHandler)
 
-app.listen(PORT, () => {
+app.listen(PORT, (err) => {
+  if (err) {
+    console.error(`Could not start the REST API on port ${PORT}: ${err.message}`)
+    process.exit(1)
+  }
   console.log(`Portal REST API running on http://localhost:${PORT}`)
 })

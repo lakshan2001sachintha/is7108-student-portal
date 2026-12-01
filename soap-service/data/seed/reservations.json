@@ -1,0 +1,22 @@
+[
+  {
+    "reservationId": "R1001",
+    "studentId": 1,
+    "bookId": "B004",
+    "title": "SOA Principles of Service Design",
+    "author": "Thomas Erl",
+    "reservedAt": "2026-11-29T10:15:00.000Z",
+    "collectBy": "2026-12-02",
+    "status": "Reserved"
+  },
+  {
+    "reservationId": "R1002",
+    "studentId": 2,
+    "bookId": "B010",
+    "title": "Introduction to Algorithms",
+    "author": "Thomas H. Cormen, Charles E. Leiserson",
+    "reservedAt": "2026-11-30T08:40:00.000Z",
+    "collectBy": "2026-12-03",
+    "status": "Reserved"
+  }
+]
