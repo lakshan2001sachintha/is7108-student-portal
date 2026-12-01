@@ -4,6 +4,7 @@ import cors from 'cors'
 import { seed } from './data/store.js'
 import { notFound, errorHandler } from './middleware/errorHandler.js'
 import { sendSuccess } from './utils/response.js'
+import authRoutes from './routes/auth.routes.js'
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -29,6 +30,8 @@ app.get('/api/health', async (req, res) => {
     timestamp: new Date().toISOString(),
   })
 })
+
+app.use('/api/auth', authRoutes)
 
 app.use('/api', notFound)
 app.use(errorHandler)
