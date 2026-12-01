@@ -1,0 +1,5 @@
+{
+  "watch": ["src"],
+  "ignore": ["src/data/seed/*.json"],
+  "ext": "js,json"
+}

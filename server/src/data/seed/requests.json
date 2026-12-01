@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "refNo": "REQ-2026-0001",
+    "studentId": 1,
+    "type": "Transcript",
+    "reason": "Required for an internship application at a software company.",
+    "copies": 2,
+    "deliveryMethod": "Collect from office",
+    "status": "Approved",
+    "adminNote": "Ready to collect from the Academic Affairs office after 3 working days.",
+    "createdAt": "2026-11-12T09:15:00.000Z",
+    "updatedAt": "2026-11-14T11:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "refNo": "REQ-2026-0002",
+    "studentId": 2,
+    "type": "ID Card Replacement",
+    "reason": "My student ID card was lost during the field trip.",
+    "copies": 1,
+    "deliveryMethod": "Collect from office",
+    "status": "Completed",
+    "adminNote": "New ID card issued.",
+    "createdAt": "2026-11-15T10:00:00.000Z",
+    "updatedAt": "2026-11-20T14:30:00.000Z"
+  },
+  {
+    "id": 3,
+    "refNo": "REQ-2026-0003",
+    "studentId": 1,
+    "type": "Student Status Letter",
+    "reason": "Needed to open a student savings account at the bank.",
+    "copies": 1,
+    "deliveryMethod": "Email",
+    "status": "Pending",
+    "adminNote": "",
+    "createdAt": "2026-11-27T08:40:00.000Z",
+    "updatedAt": "2026-11-27T08:40:00.000Z"
+  },
+  {
+    "id": 4,
+    "refNo": "REQ-2026-0004",
+    "studentId": 4,
+    "type": "Degree Certificate",
+    "reason": "Applying for the General Convocation 2027.",
+    "copies": 1,
+    "deliveryMethod": "Collect from office",
+    "status": "Pending",
+    "adminNote": "",
+    "createdAt": "2026-11-29T13:20:00.000Z",
+    "updatedAt": "2026-11-29T13:20:00.000Z"
+  }
+]

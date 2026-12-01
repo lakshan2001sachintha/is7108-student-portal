@@ -21,3 +21,7 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Runtime data (created from seed files)
+server/storage/
+soap-service/storage/

@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Portal Administrator",
+    "email": "admin@sab.ac.lk",
+    "passwordHash": "$2b$10$16Xeb74z3NGAz.4cpeSK5ekSZXUp4/rRijoc3FrTdPedmXsnjMoLS",
+    "role": "admin",
+    "studentId": null
+  },
+  {
+    "id": 2,
+    "name": "Nimal Perera",
+    "email": "nimal@std.sab.ac.lk",
+    "passwordHash": "$2b$10$7Ps4LL5zjlQ6hPJdGlfZBeYKb5JuZb/2oSaQJ2ozSyXHXerK0L2Ru",
+    "role": "student",
+    "studentId": 1
+  },
+  {
+    "id": 3,
+    "name": "Kavindi Silva",
+    "email": "kavindi@std.sab.ac.lk",
+    "passwordHash": "$2b$10$7Ps4LL5zjlQ6hPJdGlfZBeYKb5JuZb/2oSaQJ2ozSyXHXerK0L2Ru",
+    "role": "student",
+    "studentId": 2
+  },
+  {
+    "id": 4,
+    "name": "Tharindu Jayasinghe",
+    "email": "tharindu@std.sab.ac.lk",
+    "passwordHash": "$2b$10$7Ps4LL5zjlQ6hPJdGlfZBeYKb5JuZb/2oSaQJ2ozSyXHXerK0L2Ru",
+    "role": "student",
+    "studentId": 3
+  },
+  {
+    "id": 5,
+    "name": "Sanduni Fernando",
+    "email": "sanduni@std.sab.ac.lk",
+    "passwordHash": "$2b$10$7Ps4LL5zjlQ6hPJdGlfZBeYKb5JuZb/2oSaQJ2ozSyXHXerK0L2Ru",
+    "role": "student",
+    "studentId": 4
+  },
+  {
+    "id": 6,
+    "name": "Isuru Bandara",
+    "email": "isuru@std.sab.ac.lk",
+    "passwordHash": "$2b$10$7Ps4LL5zjlQ6hPJdGlfZBeYKb5JuZb/2oSaQJ2ozSyXHXerK0L2Ru",
+    "role": "student",
+    "studentId": 5
+  },
+  {
+    "id": 7,
+    "name": "Hiruni Wickramasinghe",
+    "email": "hiruni@std.sab.ac.lk",
+    "passwordHash": "$2b$10$7Ps4LL5zjlQ6hPJdGlfZBeYKb5JuZb/2oSaQJ2ozSyXHXerK0L2Ru",
+    "role": "student",
+    "studentId": 6
+  }
+]
