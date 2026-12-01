@@ -5,6 +5,7 @@ import { seed } from './data/store.js'
 import { notFound, errorHandler } from './middleware/errorHandler.js'
 import { sendSuccess } from './utils/response.js'
 import authRoutes from './routes/auth.routes.js'
+import studentRoutes from './routes/students.routes.js'
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -32,6 +33,7 @@ app.get('/api/health', async (req, res) => {
 })
 
 app.use('/api/auth', authRoutes)
+app.use('/api/students', studentRoutes)
 
 app.use('/api', notFound)
 app.use(errorHandler)
