@@ -84,6 +84,7 @@ export default function Login() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
+      <title>Sign in · Student Service Portal</title>
       {/* Brand panel */}
       <div className="relative hidden overflow-hidden bg-linear-to-br from-indigo-700 via-indigo-600 to-violet-700 p-12 text-white lg:flex lg:flex-col">
         <div className="absolute -left-24 -top-24 size-96 rounded-full bg-fuchsia-500/30 blur-3xl" />

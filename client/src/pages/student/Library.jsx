@@ -297,7 +297,7 @@ export default function Library() {
         </form>
       </Card>
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         {/* Results */}
         <div className="xl:col-span-2">
           <div className="mb-3 flex items-center justify-between">
@@ -306,7 +306,7 @@ export default function Library() {
           </div>
 
           {searching ? (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {[1, 2, 3, 4].map((i) => (
                 <Skeleton key={i} className="h-44 rounded-2xl" />
               ))}
@@ -333,7 +333,7 @@ export default function Library() {
               <EmptyState icon={Search} title="No books found" message="Try another keyword or category." />
             </Card>
           ) : (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {books.map((book) => (
                 <BookCard
                   key={book.bookId}

@@ -60,6 +60,7 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
+      <title>Dashboard · Student Service Portal</title>
       {/* Welcome banner */}
       <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-indigo-600 via-indigo-600 to-violet-600 p-6 text-white shadow-xl shadow-indigo-500/20 sm:p-8">
         <div className="absolute -right-10 -top-16 size-64 rounded-full bg-white/10 blur-2xl" />
@@ -110,7 +111,7 @@ export default function Dashboard() {
       </div>
 
       {/* Quick actions */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {quickActions.map(({ to, label, icon: Icon, tone }) => (
           <Link
             key={to}
@@ -126,7 +127,7 @@ export default function Dashboard() {
         ))}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Announcements */}
         <Card className="lg:col-span-2">
           <CardHeader
@@ -197,7 +198,7 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Requests */}
         <Card>
           <CardHeader

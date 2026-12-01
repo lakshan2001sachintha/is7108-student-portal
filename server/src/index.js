@@ -17,6 +17,11 @@ import libraryRoutes from './routes/library.routes.js'
 const app = express()
 const PORT = process.env.PORT || 3000
 
+if (!process.env.JWT_SECRET) {
+  console.warn('JWT_SECRET is not set (copy server/.env.example to server/.env). Using a development secret.')
+  process.env.JWT_SECRET = 'development-only-secret'
+}
+
 // Create storage files from the sample data on first run
 seed()
 

@@ -6,7 +6,7 @@ import AppLayout from './components/layout/AppLayout'
 import { FullScreenLoader } from './components/ui/States'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
-import ComingSoon from './pages/ComingSoon'
+import ServiceRegistry from './pages/ServiceRegistry'
 import Dashboard from './pages/student/Dashboard'
 import Profile from './pages/student/Profile'
 import Courses from './pages/student/Courses'
@@ -53,7 +53,7 @@ export default function App() {
           </Route>
 
           {/* Both */}
-          <Route path="/services" element={<ComingSoon title="Service Registry" />} />
+          <Route path="/services" element={<ServiceRegistry />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Route>

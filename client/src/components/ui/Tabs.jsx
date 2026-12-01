@@ -1,7 +1,7 @@
 // Pill style tab switcher: tabs = [{ value, label, count? }]
 export default function Tabs({ tabs, value, onChange, className = '' }) {
   return (
-    <div className={`inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1 ${className}`}>
+    <div className={`inline-flex max-w-full flex-wrap gap-1 rounded-xl bg-slate-100 p-1 ${className}`}>
       {tabs.map((tab) => {
         const active = tab.value === value
         return (
