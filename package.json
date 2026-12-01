@@ -1,0 +1,23 @@
+{
+  "name": "is7108-student-portal",
+  "version": "1.0.0",
+  "description": "IS 7108 – Web Service Technology | Sabaragamuwa University of Sri Lanka",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix client && npm install --prefix server && npm install --prefix soap-service",
+    "dev": "concurrently -n client,api,soap -c cyan,green,magenta \"npm run dev --prefix client\" \"npm run dev --prefix server\" \"npm run dev --prefix soap-service\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lakshan2001sachintha/is7108-student-portal.git"
+  },
+  "author": "Sachintha Lakshan",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/lakshan2001sachintha/is7108-student-portal/issues"
+  },
+  "homepage": "https://github.com/lakshan2001sachintha/is7108-student-portal#readme",
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  },
+  "private": true
+}
