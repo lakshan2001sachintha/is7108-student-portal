@@ -12,6 +12,7 @@ import announcementRoutes from './routes/announcements.routes.js'
 import requestRoutes from './routes/requests.routes.js'
 import dashboardRoutes from './routes/dashboard.routes.js'
 import serviceRoutes from './routes/services.routes.js'
+import libraryRoutes from './routes/library.routes.js'
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -35,12 +36,17 @@ app.use('/api/students', studentRoutes)
 app.use('/api/courses', courseRoutes)
 app.use('/api/announcements', announcementRoutes)
 app.use('/api/requests', requestRoutes)
+app.use('/api/library', libraryRoutes)
 app.use('/api/dashboard', dashboardRoutes)
 app.use('/api/services', serviceRoutes)
 
 app.use('/api', notFound)
 app.use(errorHandler)
 
-app.listen(PORT, () => {
+app.listen(PORT, (err) => {
+  if (err) {
+    console.error(`Could not start the REST API on port ${PORT}: ${err.message}`)
+    process.exit(1)
+  }
   console.log(`Portal REST API running on http://localhost:${PORT}`)
 })
