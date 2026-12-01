@@ -11,6 +11,8 @@ import Dashboard from './pages/student/Dashboard'
 import Profile from './pages/student/Profile'
 import Courses from './pages/student/Courses'
 import Library from './pages/student/Library'
+import Announcements from './pages/student/Announcements'
+import Requests from './pages/student/Requests'
 
 function HomeRedirect() {
   const { user, loading } = useAuth()
@@ -32,8 +34,8 @@ export default function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/courses" element={<Courses />} />
             <Route path="/library" element={<Library />} />
-            <Route path="/announcements" element={<ComingSoon title="Announcements" />} />
-            <Route path="/requests" element={<ComingSoon title="Requests" />} />
+            <Route path="/announcements" element={<Announcements />} />
+            <Route path="/requests" element={<Requests />} />
           </Route>
 
           {/* Admin */}
