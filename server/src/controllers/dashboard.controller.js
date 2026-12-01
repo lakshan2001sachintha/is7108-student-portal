@@ -2,11 +2,24 @@ import { readData } from '../data/store.js'
 import { REQUEST_STATUSES } from '../constants.js'
 import { AppError } from '../utils/AppError.js'
 import { sendSuccess } from '../utils/response.js'
+import { callLibrary, toArray, normalizeReservation } from '../services/librarySoapClient.js'
 
 const newestFirst = (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
 
+// Active book reservations come from the Library SOAP service
+async function activeReservations(studentId) {
+  try {
+    const { result } = await callLibrary('GetReservations', { studentId })
+    return toArray(result.reservations?.reservation)
+      .map(normalizeReservation)
+      .filter((r) => r.status === 'Reserved')
+  } catch {
+    return null // library service unavailable – dashboard still works
+  }
+}
+
 // GET /api/dashboard/student
-export function studentDashboard(req, res) {
+export async function studentDashboard(req, res) {
   const { studentId } = req.user
   const student = readData('students').find((s) => s.id === studentId)
   if (!student) throw new AppError(404, 'Student record not found')
@@ -17,6 +30,7 @@ export function studentDashboard(req, res) {
     .map((r) => r.courseId)
   const myCourses = courses.filter((c) => myCourseIds.includes(c.id))
   const myRequests = readData('requests').filter((r) => r.studentId === studentId).sort(newestFirst)
+  const reservations = await activeReservations(studentId)
 
   sendSuccess(res, {
     student,
@@ -25,8 +39,11 @@ export function studentDashboard(req, res) {
       credits: myCourses.reduce((sum, c) => sum + c.credits, 0),
       pendingRequests: myRequests.filter((r) => r.status === 'Pending').length,
       totalRequests: myRequests.length,
+      reservations: reservations ? reservations.length : null,
     },
     myCourses,
+    reservations: reservations || [],
+    libraryStatus: reservations ? 'up' : 'down',
     recentRequests: myRequests.slice(0, 3),
     announcements: readData('announcements').sort(newestFirst).slice(0, 3),
   })

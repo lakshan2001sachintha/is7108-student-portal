@@ -21,5 +21,6 @@ export function errorHandler(err, req, res, next) {
     message: status >= 500 && !(err instanceof AppError) ? 'Internal server error' : err.message,
   }
   if (err.errors) body.errors = err.errors
+  if (err.soap) body.soap = err.soap // raw SOAP Fault XML for the developer view
   res.status(status).json(body)
 }
