@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BookMarked,
   BookOpen,
+  CalendarDays,
   CalendarClock,
   FileText,
   GraduationCap,
@@ -27,6 +28,14 @@ const quickActions = [
   { to: '/requests', label: 'Request a document', icon: FileText, tone: 'bg-amber-50 text-amber-600' },
   { to: '/announcements', label: 'Read announcements', icon: Megaphone, tone: 'bg-rose-50 text-rose-600' },
 ]
+
+const announcementVisuals = {
+  General: 'from-slate-500 to-slate-700',
+  Academic: 'from-indigo-500 to-violet-600',
+  Exams: 'from-rose-500 to-orange-500',
+  Events: 'from-fuchsia-500 to-pink-600',
+  Library: 'from-emerald-500 to-teal-600',
+}
 
 function greeting() {
   const hour = new Date().getHours()
@@ -129,32 +138,89 @@ export default function Dashboard() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Announcements */}
-        <Card className="lg:col-span-2">
-          <CardHeader
-            title="Latest announcements"
-            subtitle="News and notices from the university"
-            icon={Megaphone}
-            action={
-              <Link to="/announcements" className="text-sm font-semibold text-indigo-600 hover:text-indigo-500">
-                View all
-              </Link>
-            }
-          />
-          <ul className="divide-y divide-slate-100">
-            {announcements.map((a) => (
-              <li key={a.id} className="px-5 py-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <CategoryBadge category={a.category} />
-                  {a.priority === 'High' && (
-                    <span className="text-xs font-semibold text-rose-600">● Important</span>
-                  )}
-                  <span className="ml-auto text-xs text-slate-400">{timeAgo(a.createdAt)}</span>
+        <Card className="group overflow-hidden lg:col-span-2">
+          <div className="relative overflow-hidden bg-linear-to-br from-slate-950 via-indigo-950 to-violet-900 px-5 py-5 text-white sm:px-6">
+            <div className="absolute -right-8 -top-14 size-40 rounded-full bg-indigo-400/20 blur-2xl transition duration-500 group-hover:scale-125" />
+            <div className="absolute -bottom-16 left-1/3 size-36 rounded-full bg-fuchsia-400/15 blur-2xl" />
+            <div className="relative flex items-start justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15 backdrop-blur">
+                  <Megaphone className="size-5 text-indigo-200" />
                 </div>
-                <p className="mt-2 font-semibold text-slate-900">{a.title}</p>
-                <p className="mt-1 line-clamp-2 text-sm text-slate-500">{a.message}</p>
-              </li>
-            ))}
-          </ul>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-200">Stay in the loop</p>
+                  <h3 className="mt-1 text-lg font-bold tracking-tight">Latest announcements</h3>
+                  <p className="mt-1 text-sm text-indigo-100/70">News and notices from the university</p>
+                </div>
+              </div>
+              <Link
+                to="/announcements"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/20"
+              >
+                View all <ArrowUpRight className="size-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {announcements.length === 0 ? (
+            <EmptyState icon={Megaphone} title="No announcements yet" message="Check back soon for university news." />
+          ) : (
+            <div>
+              {(() => {
+                const [featured, ...rest] = announcements
+                const accent = announcementVisuals[featured.category] || announcementVisuals.General
+
+                return (
+                  <>
+                    <div className="relative overflow-hidden border-b border-slate-100 p-5 sm:p-6">
+                      <div className={`absolute inset-y-0 left-0 w-1 bg-linear-to-b ${accent}`} />
+                      <div className="flex gap-4">
+                        <div className={`grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br ${accent} text-white shadow-lg shadow-indigo-900/10`}>
+                          <Megaphone className="size-5" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <CategoryBadge category={featured.category} />
+                            {featured.priority === 'High' && (
+                              <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-rose-600">
+                                Important
+                              </span>
+                            )}
+                            <span className="ml-auto text-xs font-medium text-slate-400">{timeAgo(featured.createdAt)}</span>
+                          </div>
+                          <p className="mt-3 text-lg font-bold leading-snug text-slate-900">{featured.title}</p>
+                          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-500">{featured.message}</p>
+                          <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-400">
+                            <CalendarDays className="size-3.5" /> Published {formatDate(featured.createdAt)}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {rest.length > 0 && (
+                      <ul className="divide-y divide-slate-100">
+                        {rest.map((a) => (
+                          <li key={a.id} className="group/item flex items-center gap-3 px-5 py-3.5 transition hover:bg-slate-50 sm:px-6">
+                            <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-indigo-50 text-indigo-600 transition group-hover/item:bg-indigo-100">
+                              <Megaphone className="size-4" />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-2">
+                                <CategoryBadge category={a.category} />
+                                {a.priority === 'High' && <span className="size-1.5 rounded-full bg-rose-500" title="Important" />}
+                              </div>
+                              <p className="mt-1 truncate text-sm font-semibold text-slate-800">{a.title}</p>
+                            </div>
+                            <span className="shrink-0 text-xs text-slate-400">{timeAgo(a.createdAt)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
+                )
+              })()}
+            </div>
+          )}
         </Card>
 
         {/* My courses */}

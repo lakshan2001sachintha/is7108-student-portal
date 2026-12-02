@@ -13,6 +13,7 @@
   "type": "module",
   "dependencies": {
     "express": "^5.3.0",
+    "is7108-student-portal": "file:..",
     "soap": "^1.14.2"
   },
   "devDependencies": {
