@@ -2,6 +2,7 @@ import { matchedData } from 'express-validator'
 import { readData, writeData, nextId } from '../data/store.js'
 import { AppError } from '../utils/AppError.js'
 import { sendSuccess } from '../utils/response.js'
+import { recordAudit } from '../services/auditLog.js'
 
 function findCourseOr404(courses, id) {
   const course = courses.find((c) => c.id === id)
@@ -87,6 +88,12 @@ export function createCourse(req, res) {
   const course = { id: nextId(courses), description: '', ...data }
   courses.push(course)
   writeData('courses', courses)
+  recordAudit(req, {
+    action: 'CREATE',
+    resource: 'Course',
+    resourceId: course.id,
+    description: `Created course ${course.code} - ${course.title}`,
+  })
   sendSuccess(res, withSeats(course, []), { status: 201, message: 'Course created successfully' })
 }
 
@@ -110,6 +117,12 @@ export function updateCourse(req, res) {
 
   Object.assign(course, changes)
   writeData('courses', courses)
+  recordAudit(req, {
+    action: 'UPDATE',
+    resource: 'Course',
+    resourceId: course.id,
+    description: `Updated course ${course.code} (${Object.keys(changes).join(', ')})`,
+  })
   sendSuccess(res, withSeats(course, registrations), { message: 'Course updated successfully' })
 }
 
@@ -121,6 +134,12 @@ export function deleteCourse(req, res) {
 
   writeData('courses', courses.filter((c) => c.id !== id))
   writeData('registrations', readData('registrations').filter((r) => r.courseId !== id))
+  recordAudit(req, {
+    action: 'DELETE',
+    resource: 'Course',
+    resourceId: course.id,
+    description: `Deleted course ${course.code} - ${course.title}`,
+  })
   sendSuccess(res, { id }, { message: `Course ${course.code} deleted successfully` })
 }
 

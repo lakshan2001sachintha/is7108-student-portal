@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const SEED_DIR = path.join(__dirname, 'seed')
 const STORAGE_DIR = path.resolve(__dirname, '../../storage')
 
-export const COLLECTIONS = ['users', 'students', 'courses', 'registrations', 'announcements', 'requests']
+export const COLLECTIONS = ['users', 'students', 'courses', 'registrations', 'announcements', 'requests', 'auditLogs']
 
 const filePath = (name) => path.join(STORAGE_DIR, `${name}.json`)
 

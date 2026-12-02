@@ -3,6 +3,7 @@ import { matchedData } from 'express-validator'
 import { readData, writeData, nextId } from '../data/store.js'
 import { AppError } from '../utils/AppError.js'
 import { sendSuccess } from '../utils/response.js'
+import { recordAudit } from '../services/auditLog.js'
 
 function findStudentOr404(students, id) {
   const student = students.find((s) => s.id === id)
@@ -94,6 +95,12 @@ export async function createStudent(req, res) {
 
   writeData('students', students)
   writeData('users', users)
+  recordAudit(req, {
+    action: 'CREATE',
+    resource: 'Student',
+    resourceId: student.id,
+    description: `Created student record #${student.id}`,
+  })
 
   sendSuccess(res, student, {
     status: 201,
@@ -125,6 +132,12 @@ export function updateStudent(req, res) {
 
   writeData('students', students)
   writeData('users', users)
+  recordAudit(req, {
+    action: 'UPDATE',
+    resource: 'Student',
+    resourceId: student.id,
+    description: `Updated student record #${student.id} (${Object.keys(changes).join(', ')})`,
+  })
   sendSuccess(res, student, { message: 'Student updated successfully' })
 }
 

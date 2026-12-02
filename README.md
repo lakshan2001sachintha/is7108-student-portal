@@ -18,6 +18,7 @@ The project demonstrates **RESTful web services (JSON)**, a **SOAP web service (
 | **Library Service** (SOAP) | Search books, reserve, cancel reservations, live SOAP Developer View | – |
 | **Announcements** | View, filter by category, search | Publish, edit, delete (normal / important) |
 | **Student Requests** | Request letters, transcripts, certificates; track progress; cancel pending | Review, approve, reject (with reason), complete |
+| **Admin Audit History** | – | Review course, student, and request approval/rejection actions; search and filter the history |
 | **Service Registry** | View every web service, endpoint and SOAP operation | Same |
 
 ---
@@ -205,6 +206,7 @@ Base URL: `http://localhost:3000/api` · Auth: `Authorization: Bearer <token>` (
 | GET | `/requests?status=` | Admin | All requests |
 | PUT | `/requests/:id/status` | Admin | Approve / reject / complete |
 | GET | `/dashboard/student`, `/dashboard/admin` | Role | Dashboard summaries |
+| GET | `/audit-logs?search=&action=&resource=` | Admin | Search and filter administrative audit history |
 | GET | `/services`, `/services/:id` | Public | Service registry (discovery) |
 | GET | `/health` | Public | API + SOAP service status |
 

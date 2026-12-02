@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   BookOpen,
   ClipboardList,
+  History,
   Hourglass,
   Inbox,
   Megaphone,
@@ -16,12 +17,12 @@ import { getAdminDashboard } from '../../api/dashboard'
 import { useFetch } from '../../hooks/useFetch'
 import { useAuth } from '../../context/AuthContext'
 import Avatar from '../../components/ui/Avatar'
-import { CategoryBadge, StatusBadge } from '../../components/ui/Badge'
+import Badge, { CategoryBadge, StatusBadge } from '../../components/ui/Badge'
 import BarList from '../../components/ui/BarList'
 import { Card, CardHeader } from '../../components/ui/Card'
 import StatCard from '../../components/ui/StatCard'
 import { EmptyState, ErrorState, Skeleton } from '../../components/ui/States'
-import { formatDate, timeAgo } from '../../utils/format'
+import { formatDate, formatDateTime, timeAgo } from '../../utils/format'
 
 const statusColors = {
   Pending: { bar: 'bg-amber-400', dot: '#fbbf24' },
@@ -85,7 +86,15 @@ export default function AdminDashboard() {
   }
   if (error) return <ErrorState message={error} onRetry={reload} />
 
-  const { stats, requestsByStatus, studentsByFaculty, popularCourses, recentRequests, latestAnnouncements } = data
+  const {
+    stats,
+    requestsByStatus,
+    studentsByFaculty,
+    popularCourses,
+    recentRequests,
+    latestAnnouncements,
+    recentAuditLogs,
+  } = data
 
   return (
     <div className="space-y-6">
@@ -253,6 +262,57 @@ export default function AdminDashboard() {
           </ul>
         </Card>
       </div>
+
+      <Card>
+        <CardHeader
+          title="Recent admin activity"
+          subtitle="Latest changes made by administrators"
+          icon={History}
+          action={
+            <Link
+              to="/admin/audit"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-500"
+            >
+              View history <ArrowUpRight className="size-4" />
+            </Link>
+          }
+        />
+        {!recentAuditLogs?.length ? (
+          <EmptyState
+            icon={History}
+            title="No admin activity yet"
+            message="Course, student, and request actions will be recorded here."
+          />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="bg-slate-50/70">
+                <tr className="text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th className="px-5 py-3">Activity</th>
+                  <th className="px-5 py-3">Administrator</th>
+                  <th className="px-5 py-3">Date and time</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {recentAuditLogs.map((record) => (
+                  <tr key={record.id} className="hover:bg-slate-50/60">
+                    <td className="px-5 py-3.5">
+                      <Badge tone="indigo">{record.action}</Badge>
+                      <span className="ml-2 text-slate-600">
+                        {record.resource} #{record.resourceId} · {record.description}
+                      </span>
+                    </td>
+                    <td className="whitespace-nowrap px-5 py-3.5 text-slate-700">{record.adminName}</td>
+                    <td className="whitespace-nowrap px-5 py-3.5 text-slate-500">
+                      {formatDateTime(record.createdAt)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
     </div>
   )
 }

@@ -18,6 +18,7 @@ import ManageStudents from './pages/admin/ManageStudents'
 import ManageCourses from './pages/admin/ManageCourses'
 import ManageAnnouncements from './pages/admin/ManageAnnouncements'
 import ManageRequests from './pages/admin/ManageRequests'
+import AuditHistory from './pages/admin/AuditHistory'
 
 function HomeRedirect() {
   const { user, loading } = useAuth()
@@ -50,6 +51,7 @@ export default function App() {
             <Route path="/admin/courses" element={<ManageCourses />} />
             <Route path="/admin/announcements" element={<ManageAnnouncements />} />
             <Route path="/admin/requests" element={<ManageRequests />} />
+            <Route path="/admin/audit" element={<AuditHistory />} />
           </Route>
 
           {/* Both */}

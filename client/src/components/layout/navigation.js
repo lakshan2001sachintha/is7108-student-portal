@@ -8,6 +8,7 @@ import {
   Network,
   Users,
   Inbox,
+  History,
 } from 'lucide-react'
 
 export const studentNav = [
@@ -45,6 +46,7 @@ export const adminNav = [
       { to: '/admin/courses', label: 'Courses', icon: BookOpen },
       { to: '/admin/announcements', label: 'Announcements', icon: Megaphone },
       { to: '/admin/requests', label: 'Requests', icon: Inbox },
+      { to: '/admin/audit', label: 'Audit History', icon: History },
     ],
   },
   {

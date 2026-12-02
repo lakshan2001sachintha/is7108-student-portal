@@ -13,6 +13,7 @@ import requestRoutes from './routes/requests.routes.js'
 import dashboardRoutes from './routes/dashboard.routes.js'
 import serviceRoutes from './routes/services.routes.js'
 import libraryRoutes from './routes/library.routes.js'
+import auditRoutes from './routes/audit.routes.js'
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -44,6 +45,7 @@ app.use('/api/requests', requestRoutes)
 app.use('/api/library', libraryRoutes)
 app.use('/api/dashboard', dashboardRoutes)
 app.use('/api/services', serviceRoutes)
+app.use('/api/audit-logs', auditRoutes)
 
 app.use('/api', notFound)
 app.use(errorHandler)

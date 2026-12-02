@@ -2,6 +2,7 @@ import { matchedData } from 'express-validator'
 import { readData, writeData, nextId } from '../data/store.js'
 import { AppError } from '../utils/AppError.js'
 import { sendSuccess } from '../utils/response.js'
+import { recordAudit } from '../services/auditLog.js'
 
 // Which status changes are allowed
 const NEXT_STATUSES = {
@@ -112,6 +113,14 @@ export function updateRequestStatus(req, res) {
   if (adminNote !== undefined) request.adminNote = adminNote
   request.updatedAt = new Date().toISOString()
   writeData('requests', requests)
+  if (status === 'Approved' || status === 'Rejected') {
+    recordAudit(req, {
+      action: status === 'Approved' ? 'APPROVE' : 'REJECT',
+      resource: 'Request',
+      resourceId: request.id,
+      description: `${status} request ${request.refNo}`,
+    })
+  }
 
   sendSuccess(res, withStudent(request, readData('students')), {
     message: `Request ${request.refNo} marked as ${status}`,
