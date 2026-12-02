@@ -1,15 +1,27 @@
+import { useState } from 'react'
 import { NavLink } from 'react-router'
 import { GraduationCap, LogOut, X } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import Avatar from '../ui/Avatar'
+import ConfirmDialog from '../ui/ConfirmDialog'
 import { adminNav, studentNav } from './navigation'
 
 export default function Sidebar({ open, onClose }) {
   const { user, logout, isAdmin } = useAuth()
+  const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false)
   const nav = isAdmin ? adminNav : studentNav
 
   return (
     <>
+      <ConfirmDialog
+        open={logoutConfirmOpen}
+        onClose={() => setLogoutConfirmOpen(false)}
+        onConfirm={logout}
+        title="Log out?"
+        message="Are you sure you want to log out?"
+        confirmText="Yes, log out"
+      />
+
       {/* Mobile backdrop */}
       <div
         className={`fixed inset-0 z-30 bg-slate-900/40 backdrop-blur-sm transition-opacity lg:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
@@ -87,7 +99,7 @@ export default function Sidebar({ open, onClose }) {
               <p className="truncate text-xs capitalize text-slate-500">{user?.role}</p>
             </div>
             <button
-              onClick={logout}
+              onClick={() => setLogoutConfirmOpen(true)}
               title="Log out"
               className="rounded-lg p-2 text-slate-400 transition hover:bg-white hover:text-rose-600"
             >
