@@ -178,17 +178,33 @@ export default function Requests() {
         </div>
 
         <div className="lg:col-span-3">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-semibold text-slate-900">My requests</h2>
-            <Tabs
-              value={filter}
-              onChange={setFilter}
-              tabs={['All', ...REQUEST_STATUSES].map((s) => ({
-                value: s,
-                label: s,
-                count: s === 'All' ? requests.length : requests.filter((r) => r.status === s).length,
-              }))}
-            />
+          <div className="mb-4 rounded-2xl border border-slate-200/70 bg-white p-3 shadow-sm shadow-slate-200/50">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-indigo-500">Request activity</p>
+                <h2 className="mt-0.5 font-semibold text-slate-900">My requests</h2>
+              </div>
+              <Tabs
+                value={filter}
+                onChange={setFilter}
+                tabs={['All', ...REQUEST_STATUSES].map((s) => ({
+                  value: s,
+                  label: s,
+                  count: s === 'All' ? requests.length : requests.filter((r) => r.status === s).length,
+                }))}
+              />
+            </div>
+
+            <div className="mt-3 grid grid-cols-4 divide-x divide-slate-100 border-t border-slate-100 pt-3">
+              {REQUEST_STATUSES.map((status) => (
+                <div key={status} className="px-2 text-center first:pl-0 last:pr-0">
+                  <p className="text-lg font-bold leading-none text-slate-800">
+                    {requests.filter((request) => request.status === status).length}
+                  </p>
+                  <p className="mt-1 text-[11px] font-medium text-slate-500">{status}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
           {loading ? (
@@ -210,21 +226,28 @@ export default function Requests() {
               {shown.map((r) => {
                 const Icon = typeIcons[r.type] || FileText
                 return (
-                  <Card key={r.id} className="p-5 animate-fade-in">
+                  <Card
+                    key={r.id}
+                    className="group p-5 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md hover:shadow-indigo-100/50 animate-fade-in"
+                  >
                     <div className="flex items-start gap-4">
-                      <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-indigo-50 text-indigo-600">
-                        <Icon className="size-5" />
+                      <div className="grid size-12 shrink-0 place-items-center rounded-2xl border border-indigo-100 bg-indigo-50 text-indigo-600 transition group-hover:bg-indigo-600 group-hover:text-white">
+                        <Icon className="size-5.5" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <h3 className="font-semibold text-slate-900">{r.type}</h3>
                           <StatusBadge status={r.status} />
                         </div>
-                        <p className="mt-0.5 text-xs text-slate-500">
-                          <span className="font-mono font-medium text-slate-700">{r.refNo}</span> · Submitted{' '}
-                          {formatDate(r.createdAt)} · {r.copies} {r.copies > 1 ? 'copies' : 'copy'} · {r.deliveryMethod}
-                        </p>
-                        <p className="mt-3 text-sm text-slate-600">{r.reason}</p>
+                        <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+                          <span className="rounded-md bg-slate-100 px-2 py-1 font-mono font-medium text-slate-700">{r.refNo}</span>
+                          <span>{formatDate(r.createdAt)}</span>
+                          <span className="text-slate-300">•</span>
+                          <span>{r.copies} {r.copies > 1 ? 'copies' : 'copy'}</span>
+                          <span className="text-slate-300">•</span>
+                          <span>{r.deliveryMethod}</span>
+                        </div>
+                        <p className="mt-3 rounded-xl bg-slate-50 px-3 py-2.5 text-sm leading-relaxed text-slate-600">{r.reason}</p>
 
                         <div className="mt-4">
                           <RequestProgress status={r.status} />
