@@ -56,6 +56,9 @@ export function adminDashboard(req, res) {
   const registrations = readData('registrations')
   const requests = readData('requests').sort(newestFirst)
   const announcements = readData('announcements').sort(newestFirst)
+  const recentAuditLogs = readData('auditLogs')
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .slice(0, 5)
 
   const requestsByStatus = Object.fromEntries(
     REQUEST_STATUSES.map((status) => [status, requests.filter((r) => r.status === status).length]),
@@ -97,5 +100,6 @@ export function adminDashboard(req, res) {
     popularCourses,
     recentRequests,
     latestAnnouncements: announcements.slice(0, 3),
+    recentAuditLogs,
   })
 }

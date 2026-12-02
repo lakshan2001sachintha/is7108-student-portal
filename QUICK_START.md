@@ -104,6 +104,7 @@ npm run seed
 | Duplicate request (409) | Nimal already has a **pending Student Status Letter** request – submit another one |
 | Reject needs a reason (400) | Admin → Requests → Review → click **Reject** without a note |
 | Pending requests to approve | Admin → Requests → **Pending** tab (REQ-2026-0003, REQ-2026-0004) |
+| Admin audit history | Admin → add a course, update a student, or approve/reject a request → Dashboard → **Recent admin activity** → **View history** |
 | Library service down (502) | Stop the SOAP service → Library page shows "Library service offline"; the rest of the site still works |
 | Validation errors (400) | Admin → Students → Add student → submit an empty form |
 
@@ -117,6 +118,7 @@ npm run seed
 - [ ] Postman: import `docs/postman_collection.json`, run **1. Auth** first (saves the tokens)
 - [ ] Terminal visible – the SOAP service prints every XML request/response
 - [ ] Library page → **SOAP Developer View** (shows the real SOAP request, response and JSON)
+- [ ] Admin dashboard → **Recent admin activity** → **View history**, then search or filter by action/resource
 - [ ] VS Code open with the key files (see below)
 
 ### Key files to show
