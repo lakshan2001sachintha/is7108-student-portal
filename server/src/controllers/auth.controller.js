@@ -32,14 +32,22 @@ export function me(req, res) {
 
 // PUT /api/auth/password
 export async function changePassword(req, res) {
-  const users = readData('users')
-  const user = users.find((u) => u.id === req.user.id)
+  const user = readData('users').find((u) => u.id === req.user.id)
   if (!user) throw new AppError(401, 'User no longer exists')
 
   if (!(await bcrypt.compare(req.body.currentPassword, user.passwordHash))) {
     throw new AppError(400, 'Current password is incorrect')
   }
-  user.passwordHash = await bcrypt.hash(req.body.newPassword, 10)
+  const passwordHash = await bcrypt.hash(req.body.newPassword, 10)
+
+  // Use the latest accounts after hashing so a concurrent create is preserved.
+  const users = readData('users')
+  const current = users.find((u) => u.id === user.id)
+  if (!current) throw new AppError(401, 'User no longer exists')
+  if (current.passwordHash !== user.passwordHash) {
+    throw new AppError(400, 'Current password is incorrect')
+  }
+  current.passwordHash = passwordHash
   writeData('users', users)
   sendSuccess(res, null, { message: 'Password changed successfully' })
 }

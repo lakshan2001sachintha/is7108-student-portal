@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs'
 import { matchedData } from 'express-validator'
-import { readData, writeData, nextId } from '../data/store.js'
+import { nextId, readData, readStudentAccounts, writeData, writeStudentAccounts } from '../data/store.js'
 import { AppError } from '../utils/AppError.js'
 import { sendSuccess } from '../utils/response.js'
 import { recordAudit } from '../services/auditLog.js'
@@ -62,8 +62,11 @@ export function getStudent(req, res) {
 // POST /api/students
 export async function createStudent(req, res) {
   const data = matchedData(req, { locations: ['body'] })
-  const students = readData('students')
-  const users = readData('users')
+  // Every student gets a login account. Default password = registration number.
+  const passwordHash = await bcrypt.hash(data.regNo, 10)
+
+  // Keep the read, uniqueness checks, ID allocation, and commit synchronous.
+  const { students, users } = readStudentAccounts()
   checkUnique(data, students, users)
 
   const now = new Date().toISOString()
@@ -83,24 +86,27 @@ export async function createStudent(req, res) {
   }
   students.push(student)
 
-  // Every student gets a login account. Default password = registration number.
   users.push({
     id: nextId(users),
     name: student.name,
     email: student.email,
-    passwordHash: await bcrypt.hash(student.regNo, 10),
+    passwordHash,
     role: 'student',
     studentId: student.id,
   })
 
-  writeData('students', students)
-  writeData('users', users)
-  recordAudit(req, {
-    action: 'CREATE',
-    resource: 'Student',
-    resourceId: student.id,
-    description: `Created student record #${student.id}`,
-  })
+  writeStudentAccounts({ students, users })
+  try {
+    recordAudit(req, {
+      action: 'CREATE',
+      resource: 'Student',
+      resourceId: student.id,
+      description: `Created student record #${student.id}`,
+    })
+  } catch (error) {
+    // The student and login are already committed.
+    console.error('Could not record student creation in Audit History:', error)
+  }
 
   sendSuccess(res, student, {
     status: 201,
@@ -116,8 +122,7 @@ export function updateStudent(req, res) {
     throw new AppError(400, 'No valid fields were sent to update')
   }
 
-  const students = readData('students')
-  const users = readData('users')
+  const { students, users } = readStudentAccounts()
   const student = findStudentOr404(students, id)
   checkUnique(changes, students, users, id)
 
@@ -130,8 +135,7 @@ export function updateStudent(req, res) {
     user.email = student.email
   }
 
-  writeData('students', students)
-  writeData('users', users)
+  writeStudentAccounts({ students, users })
   recordAudit(req, {
     action: 'UPDATE',
     resource: 'Student',
@@ -144,11 +148,13 @@ export function updateStudent(req, res) {
 // DELETE /api/students/:id  (also removes the login account, registrations and requests)
 export function deleteStudent(req, res) {
   const { id } = req.params
-  const students = readData('students')
+  const { students, users } = readStudentAccounts()
   const student = findStudentOr404(students, id)
 
-  writeData('students', students.filter((s) => s.id !== id))
-  writeData('users', readData('users').filter((u) => u.studentId !== id))
+  writeStudentAccounts({
+    students: students.filter((s) => s.id !== id),
+    users: users.filter((u) => u.studentId !== id),
+  })
   writeData('registrations', readData('registrations').filter((r) => r.studentId !== id))
   writeData('requests', readData('requests').filter((r) => r.studentId !== id))
 
