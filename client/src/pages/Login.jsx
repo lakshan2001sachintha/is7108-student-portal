@@ -50,10 +50,14 @@ export default function Login() {
   if (user) return <Navigate to={homePathFor(user)} replace />
 
   const update = (field) => (e) => {
-    setForm({ ...form, [field]: e.target.value })
-    setErrors({ ...errors, [field]: '' })
-    setServerError('')
-  }
+  const value = field === 'email'
+    ? e.target.value.trimStart()
+    : e.target.value
+
+  setForm({ ...form, [field]: value })
+  setErrors({ ...errors, [field]: '' })
+  setServerError('')
+}
 
   function validate() {
     const next = {}
