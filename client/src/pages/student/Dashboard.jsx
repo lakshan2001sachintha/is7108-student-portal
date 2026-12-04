@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   BookMarked,
   BookOpen,
-  CalendarDays,
   CalendarClock,
   FileText,
   GraduationCap,
@@ -13,14 +12,17 @@ import {
   Library,
   Megaphone,
   Sparkles,
+  UserRound,
 } from 'lucide-react'
 import { getStudentDashboard } from '../../api/dashboard'
 import { useFetch } from '../../hooks/useFetch'
 import { Card, CardHeader } from '../../components/ui/Card'
 import StatCard from '../../components/ui/StatCard'
-import { CategoryBadge, StatusBadge } from '../../components/ui/Badge'
+import { StatusBadge } from '../../components/ui/Badge'
 import { EmptyState, ErrorState, Skeleton } from '../../components/ui/States'
-import { formatDate, timeAgo } from '../../utils/format'
+import PosterGallery from '../../components/announcements/PosterGallery'
+import { announcementPosters } from '../../data/announcementPosters'
+import { formatDate } from '../../utils/format'
 
 const quickActions = [
   { to: '/courses', label: 'Register for courses', icon: BookOpen, tone: 'bg-indigo-50 text-indigo-600' },
@@ -28,14 +30,6 @@ const quickActions = [
   { to: '/requests', label: 'Request a document', icon: FileText, tone: 'bg-amber-50 text-amber-600' },
   { to: '/announcements', label: 'Read announcements', icon: Megaphone, tone: 'bg-rose-50 text-rose-600' },
 ]
-
-const announcementVisuals = {
-  General: 'from-slate-500 to-slate-700',
-  Academic: 'from-indigo-500 to-violet-600',
-  Exams: 'from-rose-500 to-orange-500',
-  Events: 'from-fuchsia-500 to-pink-600',
-  Library: 'from-emerald-500 to-teal-600',
-}
 
 // Academic year starts in this month (0 = January), e.g. Dec 2026 -> "2026/2027"
 const ACADEMIC_YEAR_START_MONTH = 6
@@ -50,65 +44,6 @@ function greeting() {
   if (hour < 12) return 'Good morning'
   if (hour < 17) return 'Good afternoon'
   return 'Good evening'
-}
-
-// First announcement is featured, the rest are listed below it
-function LatestAnnouncements({ announcements }) {
-  if (announcements.length === 0) {
-    return <EmptyState icon={Megaphone} title="No announcements yet" message="Check back soon for university news." />
-  }
-
-  const [featured, ...rest] = announcements
-  const accent = announcementVisuals[featured.category] || announcementVisuals.General
-
-  return (
-    <div>
-      <div className="relative overflow-hidden border-b border-slate-100 p-5 sm:p-6">
-        <div className={`absolute inset-y-0 left-0 w-1 bg-linear-to-b ${accent}`} />
-        <div className="flex gap-4">
-          <div className={`grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br ${accent} text-white shadow-lg shadow-indigo-900/10`}>
-            <Megaphone className="size-5" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <CategoryBadge category={featured.category} />
-              {featured.priority === 'High' && (
-                <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-rose-600">
-                  Important
-                </span>
-              )}
-              <span className="ml-auto text-xs font-medium text-slate-400">{timeAgo(featured.createdAt)}</span>
-            </div>
-            <p className="mt-3 text-lg font-bold leading-snug text-slate-900">{featured.title}</p>
-            <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-500">{featured.message}</p>
-            <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-400">
-              <CalendarDays className="size-3.5" /> Published {formatDate(featured.createdAt)}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {rest.length > 0 && (
-        <ul className="divide-y divide-slate-100">
-          {rest.map((a) => (
-            <li key={a.id} className="group/item flex items-center gap-3 px-5 py-3.5 transition hover:bg-slate-50 sm:px-6">
-              <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-indigo-50 text-indigo-600 transition group-hover/item:bg-indigo-100">
-                <Megaphone className="size-4" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <CategoryBadge category={a.category} />
-                  {a.priority === 'High' && <span className="size-1.5 rounded-full bg-rose-500" title="Important" />}
-                </div>
-                <p className="mt-1 truncate text-sm font-semibold text-slate-800">{a.title}</p>
-              </div>
-              <span className="shrink-0 text-xs text-slate-400">{timeAgo(a.createdAt)}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  )
 }
 
 function DashboardSkeleton() {
@@ -132,7 +67,7 @@ export default function Dashboard() {
   if (loading) return <DashboardSkeleton />
   if (error) return <ErrorState message={error} onRetry={reload} />
 
-  const { student, stats, myCourses, recentRequests, announcements, reservations, libraryStatus } = data
+  const { student, stats, myCourses, recentRequests, reservations, libraryStatus } = data
 
   return (
     <div className="space-y-6">
@@ -203,75 +138,10 @@ export default function Dashboard() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Announcements */}
-        <Card className="group overflow-hidden lg:col-span-2">
-          <div className="relative overflow-hidden bg-linear-to-br from-slate-950 via-indigo-950 to-violet-900 px-5 py-5 text-white sm:px-6">
-            <div className="absolute -right-8 -top-14 size-40 rounded-full bg-indigo-400/20 blur-2xl transition duration-500 group-hover:scale-125" />
-            <div className="absolute -bottom-16 left-1/3 size-36 rounded-full bg-fuchsia-400/15 blur-2xl" />
-            <div className="relative flex items-start justify-between gap-4">
-              <div className="flex items-start gap-3">
-                <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15 backdrop-blur">
-                  <Megaphone className="size-5 text-indigo-200" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-200">Stay in the loop</p>
-                  <h3 className="mt-1 text-lg font-bold tracking-tight">Latest announcements</h3>
-                  <p className="mt-1 text-sm text-indigo-100/70">News and notices from the university</p>
-                </div>
-              </div>
-              <Link
-                to="/announcements"
-                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/20"
-              >
-                View all <ArrowUpRight className="size-3.5" />
-              </Link>
-            </div>
-          </div>
-
-          <LatestAnnouncements announcements={announcements} />
-        </Card>
-
-        {/* My courses */}
-        <Card>
-          <CardHeader
-            title="My courses"
-            subtitle={`${stats.courses} courses · ${stats.credits} credits`}
-            icon={BookOpen}
-          />
-          {myCourses.length === 0 ? (
-            <EmptyState
-              icon={BookOpen}
-              title="No courses yet"
-              message="Register for your courses for this semester."
-              action={
-                <Link to="/courses" className="text-sm font-semibold text-indigo-600">
-                  Browse courses →
-                </Link>
-              }
-            />
-          ) : (
-            <ul className="space-y-2 p-3">
-              {myCourses.map((c) => (
-                <li key={c.id} className="flex items-center gap-3 rounded-xl p-2.5 transition hover:bg-slate-50">
-                  <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-indigo-50 text-[11px] font-bold text-indigo-700">
-                    {c.code.split(' ')[0]}
-                    <br />
-                    {c.code.split(' ')[1]}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-slate-900">{c.title}</p>
-                    <p className="flex items-center gap-1 text-xs text-slate-500">
-                      <CalendarClock className="size-3" /> {c.schedule}
-                    </p>
-                  </div>
-                  <span className="text-xs font-medium text-slate-400">{c.credits} cr</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
-      </div>
+      {/* Announcements */}
+      <Card className="overflow-hidden px-2 py-4">
+        <PosterGallery posters={announcementPosters} />
+      </Card>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Requests */}
@@ -352,6 +222,52 @@ export default function Dashboard() {
           )}
         </Card>
       </div>
+
+      {/* My courses */}
+      <Card>
+        <CardHeader
+          title="My courses"
+          subtitle={`${stats.courses} courses · ${stats.credits} credits`}
+          icon={BookOpen}
+        />
+        {myCourses.length === 0 ? (
+          <EmptyState
+            icon={BookOpen}
+            title="No courses yet"
+            message="Register for your courses for this semester."
+            action={
+              <Link to="/courses" className="text-sm font-semibold text-indigo-600">
+                Browse courses →
+              </Link>
+            }
+          />
+        ) : (
+          <ul className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-3">
+            {myCourses.map((c) => (
+              <li
+                key={c.id}
+                className="flex flex-col rounded-xl border border-slate-200 bg-white p-4 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className="rounded-md bg-indigo-50 px-2 py-0.5 font-mono text-xs font-semibold text-indigo-700">
+                    {c.code}
+                  </span>
+                  <span className="text-xs font-medium text-slate-500">{c.credits} credits</span>
+                </div>
+                <p className="mb-4 mt-3 line-clamp-2 font-semibold leading-snug text-slate-900">{c.title}</p>
+                <div className="mt-auto space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-500">
+                  <p className="flex items-center gap-1.5">
+                    <UserRound className="size-3.5 shrink-0 text-slate-400" /> {c.lecturer}
+                  </p>
+                  <p className="flex items-center gap-1.5">
+                    <CalendarClock className="size-3.5 shrink-0 text-slate-400" /> {c.schedule}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
     </div>
   )
 }
