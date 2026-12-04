@@ -115,7 +115,12 @@ export default function ServiceRegistry() {
         title="Service Registry"
         description="Service discovery – every web service in the system, loaded live from GET /api/services."
         actions={
-          <Button variant="secondary" icon={Braces} onClick={() => setShowJson(!showJson)}>
+         <Button
+           variant="secondary"
+            icon={Braces}
+            onClick={() => setShowJson(!showJson)}
+            aria-label={showJson ? 'Hide raw JSON' : 'View raw JSON'}
+              >
             {showJson ? 'Hide' : 'View'} raw JSON
           </Button>
         }
@@ -155,9 +160,11 @@ export default function ServiceRegistry() {
         </Card>
       ) : (
         <div className="space-y-5">
-          {shown.map((s) => (
-            <ServiceCard key={s.id} service={s} />
-          ))}
+        {shown.length > 0 ? (
+           shown.map((s) => <ServiceCard key={s.id} service={s} />)
+         ) : (
+         <p className="text-sm text-slate-500">No services found.</p>
+            )}
         </div>
       )}
     </>

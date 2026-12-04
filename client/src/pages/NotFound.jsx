@@ -13,7 +13,7 @@ export default function NotFound() {
           404
         </p>
         <h1 className="mt-4 text-2xl font-bold text-slate-900">Page not found</h1>
-        <p className="mt-2 text-slate-500">The page you are looking for does not exist.</p>
+        <p className="mt-2 text-slate-500">The page you are looking for could not be found.</p> 
         <Link
           to={user ? homePathFor(user) : '/login'}
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500"
