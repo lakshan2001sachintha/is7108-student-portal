@@ -103,6 +103,7 @@ export default function Library() {
   const [books, setBooks] = useState([])
   const [searching, setSearching] = useState(true)
   const [searchError, setSearchError] = useState('')
+  const [serviceDown, setServiceDown] = useState(false)
 
   const [reservations, setReservations] = useState([])
   const [loadingReservations, setLoadingReservations] = useState(true)
@@ -138,9 +139,12 @@ export default function Library() {
         const body = await searchBooks(params) // GET /api/library/books -> SOAP SearchBooks
         setBooks(body.data.books)
         setSearchError('')
+        setServiceDown(false)
         record('GET', url, 200, body)
       } catch (err) {
         setSearchError(getErrorMessage(err))
+        // 502 without SOAP messages = the gateway could not reach the Library SOAP service at all
+        setServiceDown(err.response?.status === 502 && !err.response.data?.soap)
         record('GET', url, err.response?.status, err.response?.data)
       } finally {
         setSearching(false)
@@ -239,7 +243,6 @@ export default function Library() {
   const active = reservations.filter((r) => r.status === 'Reserved')
   const reservedIds = new Set(active.map((r) => r.bookId))
   const wsdlUrl = exchanges[0]?.soap.wsdl || DEFAULT_WSDL_URL
-  const serviceDown = searchError.toLowerCase().includes('unavailable')
 
   return (
     <>
