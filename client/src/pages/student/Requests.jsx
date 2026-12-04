@@ -194,17 +194,6 @@ export default function Requests() {
                 }))}
               />
             </div>
-
-            <div className="mt-3 grid grid-cols-4 divide-x divide-slate-100 border-t border-slate-100 pt-3">
-              {REQUEST_STATUSES.map((status) => (
-                <div key={status} className="px-2 text-center first:pl-0 last:pr-0">
-                  <p className="text-lg font-bold leading-none text-slate-800">
-                    {requests.filter((request) => request.status === status).length}
-                  </p>
-                  <p className="mt-1 text-[11px] font-medium text-slate-500">{status}</p>
-                </div>
-              ))}
-            </div>
           </div>
 
           {loading ? (
