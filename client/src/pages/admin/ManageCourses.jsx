@@ -140,16 +140,29 @@ export default function ManageCourses() {
                     </td>
                     <td className="px-5 py-3.5">
                       <div className="flex justify-end gap-1">
-                        <Button size="icon" variant="ghost" title="Registered students" onClick={() => setViewCourse(c)}>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          title="Registered students"
+                          aria-label={`Registered students in ${c.code}`}
+                          onClick={() => setViewCourse(c)}
+                        >
                           <Users className="size-4" />
                         </Button>
-                        <Button size="icon" variant="ghost" title="Edit" onClick={() => setFormCourse(c)}>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          title="Edit"
+                          aria-label={`Edit ${c.code}`}
+                          onClick={() => setFormCourse(c)}
+                        >
                           <Pencil className="size-4" />
                         </Button>
                         <Button
                           size="icon"
                           variant="ghost"
                           title="Delete"
+                          aria-label={`Delete ${c.code}`}
                           className="hover:bg-rose-50! hover:text-rose-600!"
                           onClick={() => setToDelete(c)}
                         >
