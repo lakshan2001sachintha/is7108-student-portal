@@ -155,9 +155,11 @@ export default function ServiceRegistry() {
         </Card>
       ) : (
         <div className="space-y-5">
-          {shown.map((s) => (
-            <ServiceCard key={s.id} service={s} />
-          ))}
+        {shown.length > 0 ? (
+           shown.map((s) => <ServiceCard key={s.id} service={s} />)
+         ) : (
+         <p className="text-sm text-slate-500">No services found.</p>
+            )}
         </div>
       )}
     </>
