@@ -249,17 +249,21 @@ export default function AdminDashboard() {
               </Link>
             }
           />
-          <ul className="divide-y divide-slate-100">
-            {latestAnnouncements.map((a) => (
-              <li key={a.id} className="px-5 py-4">
-                <div className="flex items-center justify-between gap-2">
-                  <CategoryBadge category={a.category} />
-                  <span className="text-xs text-slate-400">{timeAgo(a.createdAt)}</span>
-                </div>
-                <p className="mt-2 line-clamp-2 text-sm font-semibold text-slate-900">{a.title}</p>
-              </li>
-            ))}
-          </ul>
+          {latestAnnouncements.length === 0 ? (
+            <EmptyState icon={Megaphone} title="No announcements yet" message="Published notices will appear here." />
+          ) : (
+            <ul className="divide-y divide-slate-100">
+              {latestAnnouncements.map((a) => (
+                <li key={a.id} className="px-5 py-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <CategoryBadge category={a.category} />
+                    <span className="text-xs text-slate-400">{timeAgo(a.createdAt)}</span>
+                  </div>
+                  <p className="mt-2 line-clamp-2 text-sm font-semibold text-slate-900">{a.title}</p>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
       </div>
 

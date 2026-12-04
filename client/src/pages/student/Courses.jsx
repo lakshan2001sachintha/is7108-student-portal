@@ -17,9 +17,13 @@ import SeatBar from '../../components/courses/SeatBar'
 
 function CourseCard({ course, busy, onRegister, onDrop }) {
   return (
-    <Card className="flex flex-col border-violet-200 bg-violet-100! p-6 shadow-sm shadow-slate-200/60 transition duration-200 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-lg hover:shadow-slate-200/70">
+    <Card
+      className={`flex flex-col p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+        course.isRegistered ? 'ring-1 ring-emerald-300' : 'hover:border-indigo-200'
+      }`}
+    >
       <div className="flex items-start justify-between gap-3">
-        <span className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs font-semibold tracking-wide text-slate-700">
+        <span className="rounded-md bg-indigo-50 px-2.5 py-1 font-mono text-xs font-semibold tracking-wide text-indigo-700">
           {course.code}
         </span>
         <div className="flex items-center gap-2">
@@ -35,7 +39,7 @@ function CourseCard({ course, busy, onRegister, onDrop }) {
       <h3 className="mt-5 text-lg font-semibold leading-snug tracking-tight text-slate-900">{course.title}</h3>
       <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-500">{course.description}</p>
 
-      <dl className="mt-5 space-y-3 border-t border-slate-200/70 pt-5 text-sm leading-relaxed text-slate-600">
+      <dl className="mt-5 space-y-3 border-t border-slate-100 pt-5 text-sm leading-relaxed text-slate-600">
         <div className="flex items-center gap-3">
           <UserRound className="size-4 shrink-0 text-slate-400" /> {course.lecturer}
         </div>

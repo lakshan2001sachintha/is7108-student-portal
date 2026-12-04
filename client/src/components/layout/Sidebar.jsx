@@ -42,7 +42,7 @@ export default function Sidebar({ open, onClose }) {
               <p className="text-xs text-slate-500">Sabaragamuwa University</p>
             </div>
           </div>
-          <button onClick={onClose} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 lg:hidden">
+          <button onClick={onClose} aria-label="Close menu" className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 lg:hidden">
             <X className="size-5" />
           </button>
         </div>
@@ -101,6 +101,7 @@ export default function Sidebar({ open, onClose }) {
             <button
               onClick={() => setLogoutConfirmOpen(true)}
               title="Log out"
+              aria-label="Log out"
               className="rounded-lg p-2 text-slate-400 transition hover:bg-white hover:text-rose-600"
             >
               <LogOut className="size-4" />

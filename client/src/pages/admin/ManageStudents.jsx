@@ -152,13 +152,20 @@ export default function ManageStudents() {
                     </td>
                     <td className="px-5 py-3.5">
                       <div className="flex justify-end gap-1">
-                        <Button size="icon" variant="ghost" title="Edit" onClick={() => setModal({ student: s })}>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          title="Edit"
+                          aria-label={`Edit ${s.name}`}
+                          onClick={() => setModal({ student: s })}
+                        >
                           <Pencil className="size-4" />
                         </Button>
                         <Button
                           size="icon"
                           variant="ghost"
                           title="Delete"
+                          aria-label={`Delete ${s.name}`}
                           className="hover:bg-rose-50! hover:text-rose-600!"
                           onClick={() => setToDelete(s)}
                         >

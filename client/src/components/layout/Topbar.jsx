@@ -57,7 +57,7 @@ export default function Topbar({ onMenu }) {
 
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-slate-200/70 bg-white/80 px-4 backdrop-blur-lg sm:px-6 lg:px-8">
-      <button onClick={onMenu} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden">
+      <button onClick={onMenu} aria-label="Open menu" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden">
         <Menu className="size-5" />
       </button>
 

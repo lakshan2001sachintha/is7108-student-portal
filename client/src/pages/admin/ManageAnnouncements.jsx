@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { useLocation } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import { Megaphone, Pencil, Send, Trash2, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { getErrorMessage, getFieldErrors } from '../../api/client'
@@ -9,7 +9,7 @@ import {
   getAnnouncements,
   updateAnnouncement,
 } from '../../api/announcements'
-import { ANNOUNCEMENT_CATEGORIES } from '../../constants'
+import { ANNOUNCEMENT_CATEGORIES, ANNOUNCEMENT_PRIORITIES } from '../../constants'
 import { useFetch } from '../../hooks/useFetch'
 import Button from '../../components/ui/Button'
 import { Card, CardHeader } from '../../components/ui/Card'
@@ -29,13 +29,14 @@ function validate(a) {
   else if (title.length < 5 || title.length > 100) e.title = 'Title must be 5 to 100 characters'
   const message = a.message.trim()
   if (!message) e.message = 'Message is required'
-  else if (message.length < 10) e.message = 'Message must be at least 10 characters'
+  else if (message.length < 10 || message.length > 2000) e.message = 'Message must be 10 to 2000 characters'
   if (!a.category) e.category = 'Choose a category'
   return e
 }
 
 export default function ManageAnnouncements() {
   const location = useLocation()
+  const navigate = useNavigate()
   const titleRef = useRef(null)
   const { data, loading, error, reload, setData } = useFetch(() => getAnnouncements())
 
@@ -45,6 +46,13 @@ export default function ManageAnnouncements() {
   const [saving, setSaving] = useState(false)
   const [toDelete, setToDelete] = useState(null)
   const [deleting, setDeleting] = useState(false)
+
+  // Opened from the dashboard "New announcement" button: focus the form once, then clear the flag
+  // so a refresh or Back does not trigger it again
+  const [focusOnOpen] = useState(() => Boolean(location.state?.openCreate))
+  useEffect(() => {
+    if (location.state?.openCreate) navigate(location.pathname, { replace: true, state: null })
+  }, [location, navigate])
 
   const set = (field, value) => {
     setForm((f) => ({ ...f, [field]: value }))
@@ -132,7 +140,7 @@ export default function ManageAnnouncements() {
               <Field label="Title" required error={errors.title}>
                 <Input
                   ref={titleRef}
-                  autoFocus={Boolean(location.state?.openCreate)}
+                  autoFocus={focusOnOpen}
                   placeholder="e.g. Exam timetable released"
                   value={form.title}
                   onChange={(e) => set('title', e.target.value)}
@@ -151,7 +159,7 @@ export default function ManageAnnouncements() {
                 </Field>
                 <Field label="Priority">
                   <div className="grid h-10.5 grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
-                    {['Normal', 'High'].map((p) => (
+                    {ANNOUNCEMENT_PRIORITIES.map((p) => (
                       <button
                         key={p}
                         type="button"
