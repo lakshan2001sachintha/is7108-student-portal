@@ -115,7 +115,12 @@ export default function ServiceRegistry() {
         title="Service Registry"
         description="Service discovery – every web service in the system, loaded live from GET /api/services."
         actions={
-          <Button variant="secondary" icon={Braces} onClick={() => setShowJson(!showJson)}>
+         <Button
+           variant="secondary"
+            icon={Braces}
+            onClick={() => setShowJson(!showJson)}
+            aria-label={showJson ? 'Hide raw JSON' : 'View raw JSON'}
+              >
             {showJson ? 'Hide' : 'View'} raw JSON
           </Button>
         }
