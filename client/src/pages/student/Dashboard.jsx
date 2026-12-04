@@ -37,11 +37,78 @@ const announcementVisuals = {
   Library: 'from-emerald-500 to-teal-600',
 }
 
+// Academic year starts in this month (0 = January), e.g. Dec 2026 -> "2026/2027"
+const ACADEMIC_YEAR_START_MONTH = 6
+
+function academicYear(date = new Date()) {
+  const start = date.getMonth() >= ACADEMIC_YEAR_START_MONTH ? date.getFullYear() : date.getFullYear() - 1
+  return `${start}/${start + 1}`
+}
+
 function greeting() {
   const hour = new Date().getHours()
   if (hour < 12) return 'Good morning'
   if (hour < 17) return 'Good afternoon'
   return 'Good evening'
+}
+
+// First announcement is featured, the rest are listed below it
+function LatestAnnouncements({ announcements }) {
+  if (announcements.length === 0) {
+    return <EmptyState icon={Megaphone} title="No announcements yet" message="Check back soon for university news." />
+  }
+
+  const [featured, ...rest] = announcements
+  const accent = announcementVisuals[featured.category] || announcementVisuals.General
+
+  return (
+    <div>
+      <div className="relative overflow-hidden border-b border-slate-100 p-5 sm:p-6">
+        <div className={`absolute inset-y-0 left-0 w-1 bg-linear-to-b ${accent}`} />
+        <div className="flex gap-4">
+          <div className={`grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br ${accent} text-white shadow-lg shadow-indigo-900/10`}>
+            <Megaphone className="size-5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <CategoryBadge category={featured.category} />
+              {featured.priority === 'High' && (
+                <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-rose-600">
+                  Important
+                </span>
+              )}
+              <span className="ml-auto text-xs font-medium text-slate-400">{timeAgo(featured.createdAt)}</span>
+            </div>
+            <p className="mt-3 text-lg font-bold leading-snug text-slate-900">{featured.title}</p>
+            <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-500">{featured.message}</p>
+            <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-400">
+              <CalendarDays className="size-3.5" /> Published {formatDate(featured.createdAt)}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {rest.length > 0 && (
+        <ul className="divide-y divide-slate-100">
+          {rest.map((a) => (
+            <li key={a.id} className="group/item flex items-center gap-3 px-5 py-3.5 transition hover:bg-slate-50 sm:px-6">
+              <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-indigo-50 text-indigo-600 transition group-hover/item:bg-indigo-100">
+                <Megaphone className="size-4" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <CategoryBadge category={a.category} />
+                  {a.priority === 'High' && <span className="size-1.5 rounded-full bg-rose-500" title="Important" />}
+                </div>
+                <p className="mt-1 truncate text-sm font-semibold text-slate-800">{a.title}</p>
+              </div>
+              <span className="shrink-0 text-xs text-slate-400">{timeAgo(a.createdAt)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
 }
 
 function DashboardSkeleton() {
@@ -77,7 +144,7 @@ export default function Dashboard() {
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium ring-1 ring-white/20">
-              <Sparkles className="size-3.5" /> Semester 1 · 2026/2027
+              <Sparkles className="size-3.5" /> Academic year {academicYear()}
             </p>
             <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
               {hello}, {student.name.split(' ')[0]}!
@@ -162,65 +229,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {announcements.length === 0 ? (
-            <EmptyState icon={Megaphone} title="No announcements yet" message="Check back soon for university news." />
-          ) : (
-            <div>
-              {(() => {
-                const [featured, ...rest] = announcements
-                const accent = announcementVisuals[featured.category] || announcementVisuals.General
-
-                return (
-                  <>
-                    <div className="relative overflow-hidden border-b border-slate-100 p-5 sm:p-6">
-                      <div className={`absolute inset-y-0 left-0 w-1 bg-linear-to-b ${accent}`} />
-                      <div className="flex gap-4">
-                        <div className={`grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br ${accent} text-white shadow-lg shadow-indigo-900/10`}>
-                          <Megaphone className="size-5" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <CategoryBadge category={featured.category} />
-                            {featured.priority === 'High' && (
-                              <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-rose-600">
-                                Important
-                              </span>
-                            )}
-                            <span className="ml-auto text-xs font-medium text-slate-400">{timeAgo(featured.createdAt)}</span>
-                          </div>
-                          <p className="mt-3 text-lg font-bold leading-snug text-slate-900">{featured.title}</p>
-                          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-500">{featured.message}</p>
-                          <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-400">
-                            <CalendarDays className="size-3.5" /> Published {formatDate(featured.createdAt)}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {rest.length > 0 && (
-                      <ul className="divide-y divide-slate-100">
-                        {rest.map((a) => (
-                          <li key={a.id} className="group/item flex items-center gap-3 px-5 py-3.5 transition hover:bg-slate-50 sm:px-6">
-                            <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-indigo-50 text-indigo-600 transition group-hover/item:bg-indigo-100">
-                              <Megaphone className="size-4" />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center gap-2">
-                                <CategoryBadge category={a.category} />
-                                {a.priority === 'High' && <span className="size-1.5 rounded-full bg-rose-500" title="Important" />}
-                              </div>
-                              <p className="mt-1 truncate text-sm font-semibold text-slate-800">{a.title}</p>
-                            </div>
-                            <span className="shrink-0 text-xs text-slate-400">{timeAgo(a.createdAt)}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </>
-                )
-              })()}
-            </div>
-          )}
+          <LatestAnnouncements announcements={announcements} />
         </Card>
 
         {/* My courses */}
