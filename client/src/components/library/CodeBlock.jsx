@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
+import { toast } from 'sonner'
 import { prettyXml } from '../../utils/format'
 
 const escapeHtml = (text) =>
@@ -26,9 +27,15 @@ export default function CodeBlock({ code, language = 'xml', className = '' }) {
   const html = language === 'xml' ? highlightXml(code || '') : highlightJson(code)
 
   async function copy() {
-    await navigator.clipboard?.writeText(text)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1500)
+    try {
+      // navigator.clipboard is missing on non-secure origins; writeText rejects if permission is denied
+      if (!navigator.clipboard) throw new Error('Clipboard not available')
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1500)
+    } catch {
+      toast.error('Could not copy to the clipboard')
+    }
   }
 
   return (
